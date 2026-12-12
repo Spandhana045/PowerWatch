@@ -1,0 +1,588 @@
+/* ==========================================================================
+   PowerWatch Resident Portal - Dark Charcoal/Teal & Purple-Blue Theme
+   Scoped to body.resident-portal so Admin Portal remains completely untouched.
+   ========================================================================== */
+
+body.resident-portal {
+    color-scheme: dark;
+    --rp-bg: #071518;
+    --rp-surface: #121a24;
+    --rp-surface-raised: #182230;
+    --rp-surface-input: #0b121c;
+    --rp-surface-readonly: #151e2c;
+    --rp-text: #f3f4f6;
+    --rp-text-secondary: #d1d5db;
+    --rp-muted: #a6b2c2;
+    --rp-border: #2c3849;
+    --rp-border-strong: #43546b;
+    --rp-purple: #7c3aed;
+    --rp-blue: #2563eb;
+    --rp-highlight: #a78bfa;
+    --rp-link: #93c5fd;
+    --rp-link-hover: #c4b5fd;
+    --rp-teal-glow: rgba(13, 148, 136, 0.24);
+    --rp-purple-glow: rgba(124, 58, 237, 0.22);
+
+    color: var(--rp-text);
+    background:
+        radial-gradient(ellipse at 12% 4%, var(--rp-teal-glow), transparent 38%),
+        radial-gradient(ellipse at 90% 18%, var(--rp-purple-glow), transparent 36%),
+        var(--rp-bg);
+}
+
+/* Header & Navigation */
+body.resident-portal header {
+    background: linear-gradient(100deg, #07282b 0%, #101726 55%, #191330 100%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+body.resident-portal header nav a {
+    color: #e2e8f0;
+}
+
+body.resident-portal header nav a:hover {
+    color: #ffffff;
+    background: rgba(139, 92, 246, 0.2);
+}
+
+body.resident-portal #nav-user-name {
+    color: #e2e8f0 !important;
+}
+
+/* Hero Section */
+body.resident-portal .hero {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.28), transparent 60%),
+        linear-gradient(135deg, #092427 0%, #0c121d 60%, #15112a 100%);
+    border-bottom-color: var(--rp-border);
+}
+
+body.resident-portal .hero h1 {
+    color: #f8fafc;
+}
+
+body.resident-portal .hero p {
+    color: #cbd5e1;
+}
+
+body.resident-portal .hero .btn-outline[style*="background:#1765c1"],
+body.resident-portal .hero .btn-outline[style*="background:#102b55"] {
+    background: linear-gradient(115deg, rgba(124, 58, 237, 0.28), rgba(37, 99, 235, 0.34)) !important;
+    border-color: #8b5cf6 !important;
+    color: #f8fafc !important;
+}
+
+body.resident-portal .hero .btn-outline[style*="background:#1765c1"]:hover,
+body.resident-portal .hero .btn-outline[style*="background:#102b55"]:hover {
+    background: linear-gradient(115deg, var(--rp-purple), var(--rp-blue)) !important;
+    border-color: #a78bfa !important;
+    color: #ffffff !important;
+}
+
+body.resident-portal #hero-admin-btn {
+    color: #fbbf24 !important;
+    border-color: #f59e0b !important;
+    background: rgba(245, 158, 11, 0.1) !important;
+}
+
+body.resident-portal #hero-admin-btn:hover {
+    background: rgba(245, 158, 11, 0.22) !important;
+    color: #fde68a !important;
+}
+
+/* Form Controls, Labels, Placeholders & Readonly Contact Numbers */
+body.resident-portal .form-label {
+    color: #f1f5f9;
+    font-weight: 600;
+}
+
+body.resident-portal .form-input,
+body.resident-portal .form-select,
+body.resident-portal .form-textarea,
+body.resident-portal .search-input,
+body.resident-portal .filter-select {
+    color: #f8fafc;
+    background: var(--rp-surface-input);
+    border-color: var(--rp-border-strong);
+}
+
+body.resident-portal .form-input::placeholder,
+body.resident-portal .form-textarea::placeholder,
+body.resident-portal .search-input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+body.resident-portal .form-select option,
+body.resident-portal .filter-select option {
+    background: #0b121c;
+    color: #f8fafc;
+}
+
+/* Fix Resident Contact Number & Reporter Mobile Number (readonly inputs) */
+body.resident-portal .form-input[readonly],
+body.resident-portal #report-contact,
+body.resident-portal #maint-contact {
+    background: var(--rp-surface-readonly) !important;
+    color: #f8fafc !important;
+    border-color: #4f5f78 !important;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    opacity: 1;
+    -webkit-text-fill-color: #f8fafc;
+}
+
+body.resident-portal input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.92) brightness(1.1);
+    cursor: pointer;
+}
+
+body.resident-portal .password-visibility-toggle {
+    color: #cbd5e1;
+}
+
+body.resident-portal .password-visibility-toggle:hover {
+    color: #ffffff;
+}
+
+/* Support Section & Resident Login/Register */
+body.resident-portal .support-section-heading h2,
+body.resident-portal #resident-login > h2,
+body.resident-portal #resident-login .portal-container h3 {
+    color: var(--rp-text);
+}
+
+body.resident-portal .support-section-heading p,
+body.resident-portal #resident-login .portal-container .subtitle {
+    color: var(--rp-muted);
+}
+
+body.resident-portal #resident-login #toggle-form-text,
+body.resident-portal #resident-login .demo-login-box span,
+body.resident-portal #resident-login [style*="color:#64748b"],
+body.resident-portal #resident-login [style*="color:#475569"] {
+    color: var(--rp-text-secondary) !important;
+}
+
+body.resident-portal #resident-login a,
+body.resident-portal #resident-login [style*="color:#1765c1"],
+body.resident-portal #login-admin-link {
+    color: var(--rp-link) !important;
+}
+
+body.resident-portal #resident-login a:hover,
+body.resident-portal #login-admin-link:hover {
+    color: var(--rp-link-hover) !important;
+    text-decoration: underline !important;
+}
+
+body.resident-portal #resident-login [style*="border-top:1px dashed"] {
+    border-top-color: var(--rp-border-strong) !important;
+}
+
+body.resident-portal .btn-demo {
+    color: #e9d5ff;
+    background: #231c3d;
+    border-color: #6d28d9;
+}
+
+body.resident-portal .btn-demo:hover {
+    color: #ffffff;
+    background: linear-gradient(115deg, var(--rp-purple), var(--rp-blue));
+    border-color: #a78bfa;
+}
+
+/* Dashboard Stat Cards & Icons */
+body.resident-portal .stat-card .stat-info h4 {
+    color: #f8fafc;
+}
+
+body.resident-portal .stat-card .stat-info p {
+    color: var(--rp-muted);
+}
+
+body.resident-portal .stat-icon[style*="background:#e0f2fe"] {
+    background: #10324a !important;
+    color: #7dd3fc !important;
+}
+
+body.resident-portal .stat-icon[style*="background:#fef3c7"] {
+    background: #3b2a10 !important;
+    color: #fcd34d !important;
+}
+
+body.resident-portal .stat-icon[style*="background:#dcfce7"] {
+    background: #123626 !important;
+    color: #86efac !important;
+}
+
+body.resident-portal .stat-icon[style*="background:#ede9fe"] {
+    background: #2a1e4a !important;
+    color: #c4b5fd !important;
+}
+
+body.resident-portal .stat-icon[style*="background:#fef9c3"] {
+    background: #352c11 !important;
+    color: #fde047 !important;
+}
+
+/* Dashboard Overview, Complaint Summary & Activity Feed */
+body.resident-portal #resident-dashboard .resident-scroll-reveal,
+body.resident-portal .complaint-summary-card,
+body.resident-portal .summary-pill-box {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+body.resident-portal .complaint-summary-card,
+body.resident-portal .recent-activity-card {
+    background: var(--rp-surface) !important;
+    border: 1px solid var(--rp-border);
+    color: var(--rp-text);
+}
+
+body.resident-portal .complaint-summary-header {
+    border-bottom-color: var(--rp-border);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+body.resident-portal .complaint-summary-header h4 {
+    color: #f8fafc;
+}
+
+body.resident-portal .summary-pill-box {
+    background: var(--rp-surface-raised);
+    border: 1px solid var(--rp-border-strong);
+    color: var(--rp-text);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.resident-portal .summary-pill-box:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--rp-highlight);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.22);
+}
+
+body.resident-portal .summary-pill-box.submitted {
+    background: linear-gradient(145deg, #121c36 0%, #191d3f 100%);
+    border-color: #6366f1;
+}
+
+body.resident-portal .summary-pill-box.in-progress {
+    background: linear-gradient(145deg, #271e12 0%, #2c2114 100%);
+    border-color: #d97706;
+}
+
+body.resident-portal .summary-pill-box.resolved {
+    background: linear-gradient(145deg, #0d2621 0%, #113028 100%);
+    border-color: #10b981;
+}
+
+body.resident-portal .summary-pill-box .pill-num {
+    color: #f8fafc;
+}
+
+body.resident-portal .summary-pill-box.submitted .pill-num {
+    color: #93c5fd;
+}
+
+body.resident-portal .summary-pill-box.in-progress .pill-num {
+    color: #fcd34d;
+}
+
+body.resident-portal .summary-pill-box.resolved .pill-num {
+    color: #6ee7b7;
+}
+
+body.resident-portal .summary-pill-box .pill-label {
+    color: #e2e8f0;
+}
+
+body.resident-portal .complaint-summary-card > div:last-child {
+    background: var(--rp-surface-raised) !important;
+    border: 1px solid var(--rp-border);
+    color: var(--rp-text-secondary) !important;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.resident-portal .activity-feed-time {
+    color: var(--rp-muted);
+}
+
+body.resident-portal .activity-feed-text {
+    color: var(--rp-text-secondary);
+}
+
+body.resident-portal #sum-total-count {
+    color: #f8fafc !important;
+}
+
+@media (max-width: 520px) {
+    body.resident-portal .complaint-stat-pills {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.resident-portal .complaint-summary-card {
+        padding: 16px;
+    }
+}
+
+/* Resident Dashboard Inline Color Overrides (Readable Light Text on Dark) */
+body.resident-portal #resident-dashboard [style*="color:#102b55"],
+body.resident-portal #resident-dashboard [style*="color:#0f172a"],
+body.resident-portal #resident-dashboard [style*="color:#172554"] {
+    color: #f8fafc !important;
+}
+
+body.resident-portal #resident-dashboard [style*="color:#1e293b"],
+body.resident-portal #resident-dashboard [style*="color:#334155"] {
+    color: #e2e8f0 !important;
+}
+
+body.resident-portal #resident-dashboard [style*="color:#475569"],
+body.resident-portal #resident-dashboard [style*="color:#64748b"],
+body.resident-portal #resident-dashboard [style*="color:#94a3b8"] {
+    color: var(--rp-muted) !important;
+}
+
+body.resident-portal #resident-dashboard [style*="color:#15803d"] {
+    color: #86efac !important;
+}
+
+body.resident-portal #resident-dashboard [style*="color:#b45309"] {
+    color: #fcd34d !important;
+}
+
+body.resident-portal #resident-dashboard [style*="color:#1765c1"],
+body.resident-portal #resident-dashboard a[href^="tel:"] {
+    color: var(--rp-link) !important;
+}
+
+body.resident-portal #resident-dashboard a[href^="tel:"]:hover {
+    color: var(--rp-link-hover) !important;
+}
+
+/* Upload Dropzones & Preview Boxes */
+body.resident-portal .outage-upload-dropzone,
+body.resident-portal .maint-upload-dropzone {
+    background: #0e1622 !important;
+    border-color: #6366f1 !important;
+    color: var(--rp-text);
+}
+
+body.resident-portal .outage-upload-dropzone:hover,
+body.resident-portal .maint-upload-dropzone:hover {
+    background: #172136 !important;
+    border-color: #a78bfa !important;
+}
+
+body.resident-portal .outage-preview-container,
+body.resident-portal .maint-preview-container {
+    background: var(--rp-surface-raised) !important;
+    border-color: var(--rp-border-strong) !important;
+    color: var(--rp-text);
+}
+
+/* Complaint & Maintenance Cards Dynamic Boxes */
+body.resident-portal #resident-dashboard [style*="background:#f0fdf4"] {
+    background: #102a22 !important;
+    border-color: #287252 !important;
+    color: #dcfce7 !important;
+}
+
+body.resident-portal #resident-dashboard [style*="background:#eff6ff"] {
+    background: #11243e !important;
+    border-left-color: #60a5fa !important;
+    color: #dbeafe !important;
+}
+
+body.resident-portal #resident-dashboard [style*="color:#1e3a8a"] {
+    color: #bfdbfe !important;
+}
+
+body.resident-portal #resident-dashboard .badge[style*="background:#f1f5f9"] {
+    background: #232d3f !important;
+    color: #e2e8f0 !important;
+    border-color: #3f4e66 !important;
+}
+
+body.resident-portal .feedback-display-box {
+    background: #251e12 !important;
+    border-color: #854d0e !important;
+    color: #fde68a !important;
+}
+
+body.resident-portal .feedback-display-box strong {
+    color: #fef3c7 !important;
+}
+
+/* Notifications */
+body.resident-portal .notif-item {
+    background: var(--rp-surface-raised);
+    border-color: var(--rp-border);
+    color: var(--rp-text);
+}
+
+body.resident-portal .notif-item.unread {
+    background: #1b2438;
+    border-color: #6366f1;
+}
+
+body.resident-portal .notif-content h5 {
+    color: #f8fafc;
+}
+
+body.resident-portal .notif-content p {
+    color: #cbd5e1;
+}
+
+body.resident-portal .notif-time {
+    color: var(--rp-muted);
+}
+
+/* Modals (Outage Map, Feedback, Complaint Details, Sample Bill, Payment, Maintenance Details) */
+body.resident-portal .modal-box {
+    background: var(--rp-surface) !important;
+    border: 1px solid var(--rp-border-strong);
+    color: var(--rp-text);
+}
+
+body.resident-portal .modal-box h3,
+body.resident-portal .modal-box h4 {
+    color: #f8fafc !important;
+}
+
+body.resident-portal .modal-box [style*="color:#102b55"],
+body.resident-portal .modal-box [style*="color:#0f172a"],
+body.resident-portal .modal-box [style*="color:#172554"] {
+    color: #f8fafc !important;
+}
+
+body.resident-portal .modal-box [style*="color:#334155"],
+body.resident-portal .modal-box [style*="color:#475569"],
+body.resident-portal .modal-box [style*="color:#64748b"],
+body.resident-portal .modal-box [style*="color:#94a3b8"] {
+    color: #cbd5e1 !important;
+}
+
+body.resident-portal .modal-box [style*="color:#15803d"] {
+    color: #86efac !important;
+}
+
+body.resident-portal .modal-box [style*="color:#1765c1"],
+body.resident-portal .modal-box a[href^="tel:"] {
+    color: var(--rp-link) !important;
+}
+
+body.resident-portal .modal-box [style*="background:#f8fafc"],
+body.resident-portal .modal-box [style*="background:#f1f5f9"] {
+    background: var(--rp-surface-raised) !important;
+    border-color: var(--rp-border) !important;
+    color: var(--rp-text) !important;
+}
+
+body.resident-portal .modal-box [style*="background:#e5efff"] {
+    background: #1b243b !important;
+    color: #f8fafc !important;
+}
+
+body.resident-portal .modal-box [style*="background:#dcfce7"] {
+    background: #123626 !important;
+    border-color: #287252 !important;
+    color: #dcfce7 !important;
+}
+
+body.resident-portal .modal-box [style*="background:#fef3c7"] {
+    background: #352710 !important;
+    border-color: #92400e !important;
+    color: #fef3c7 !important;
+}
+
+body.resident-portal .modal-box .badge[style*="background:#f1f5f9"] {
+    background: #232d3f !important;
+    color: #e2e8f0 !important;
+    border-color: #3f4e66 !important;
+}
+
+/* Outage Map Modal Zones */
+body.resident-portal .map-zone-card {
+    background: var(--rp-surface-raised);
+    border-color: var(--rp-border);
+    color: var(--rp-text);
+}
+
+body.resident-portal .map-zone-card:hover,
+body.resident-portal .map-zone-card.selected {
+    background: #202840;
+    border-color: #8b5cf6;
+}
+
+body.resident-portal .map-zone-name {
+    color: #f8fafc;
+}
+
+body.resident-portal .map-zone-meta {
+    color: var(--rp-muted);
+}
+
+body.resident-portal .map-zone-note {
+    background: #0e1520;
+    border-color: var(--rp-border);
+    color: #e2e8f0;
+}
+
+/* Power Saving Section */
+body.resident-portal #power-saving-section .calc-res-title {
+    color: #c4b5fd;
+}
+
+body.resident-portal #power-saving-section .calculator-result-card {
+    background: linear-gradient(135deg, #0b262a 0%, #1d1e42 55%, #372060 100%);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+/* Research & Surveys Section (Consistent Dark Charcoal/Teal + Purple-Blue Highlights) */
+body.resident-portal #research-section .power-habits-section {
+    background: var(--rp-surface);
+    border-color: var(--rp-border);
+    color: var(--rp-text);
+}
+
+body.resident-portal #research-papers-container > article,
+body.resident-portal #survey-summary-container > article {
+    background: var(--rp-surface-raised);
+    border: 1px solid var(--rp-border);
+    color: var(--rp-text-secondary);
+}
+
+body.resident-portal #research-papers-container > article h4,
+body.resident-portal #survey-summary-container > article h4 {
+    color: #f8fafc;
+}
+
+body.resident-portal #research-papers-container > article p,
+body.resident-portal #survey-summary-container > article p {
+    color: #cbd5e1;
+}
+
+body.resident-portal #research-papers-container > article p strong,
+body.resident-portal #survey-summary-container > article p strong {
+    color: #c4b5fd;
+}
+
+/* Footer */
+body.resident-portal footer {
+    background: linear-gradient(180deg, #08171b 0%, #060d14 100%);
+    border-top: 1px solid var(--rp-border);
+    color: #cbd5e1;
+}
+
+body.resident-portal footer p[style*="color:#94a3b8"] {
+    color: #cbd5e1 !important;
+}
+
+body.resident-portal footer a {
+    color: var(--rp-link-hover);
+}

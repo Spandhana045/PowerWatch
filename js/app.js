@@ -413,6 +413,7 @@ function checkLoginState() {
 
 function clearResidentSession() {
     currentResidentProfile = null;
+    document.body.classList.remove("resident-authenticated", "resident-powersaving-tab-active");
     stopPowerWatchRealtime();
     clearPowerWatchData();
 
@@ -455,6 +456,8 @@ async function applyLoggedInUI(profile) {
     document.getElementById("resident-dashboard").style.display = "block";
     document.getElementById("nav-portal-link").style.display = "none";
     document.getElementById("nav-logged-in-badge").style.display = "flex";
+    document.body.classList.add("resident-authenticated");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
     try {
         await loadPowerWatchData("resident");
@@ -492,7 +495,12 @@ async function residentLogout() {
     }
 
     showPowerWatchToast("Logged out successfully.");
-    document.getElementById("resident-portal-section").scrollIntoView({ behavior: "smooth" });
+    const homeSection = document.getElementById("home");
+    if (homeSection) {
+        homeSection.scrollIntoView({ behavior: "smooth" });
+    } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 }
 
 function goToPortalAction(tabName) {
@@ -526,6 +534,7 @@ function switchDashboardTab(tabId) {
     const activePanel = document.getElementById("panel-" + tabId);
     if (activeBtn) activeBtn.classList.add("active");
     if (activePanel) activePanel.classList.add("active");
+    document.body.classList.toggle("resident-powersaving-tab-active", tabId === "powersaving");
 
     if (tabId === 'track') renderComplaints();
     if (tabId === 'bills') renderBills();
@@ -975,7 +984,7 @@ function renderComplaints() {
                                 <strong style="color:#15803d;font-size:13.5px;">⚡ Power Restored! How was our service?</strong>
                                 <div style="font-size:12px;color:#475569;">Rate resolution speed and field lineman assistance</div>
                             </div>
-                            <button class="btn btn-sm" style="background:#15803d;border-color:#15803d;" onclick="openFeedbackModal(decodeURIComponent('${complaintKey}'))">
+                            <button class="btn btn-sm" onclick="openFeedbackModal(decodeURIComponent('${complaintKey}'))">
                                 ⭐ Rate Resolution &amp; Feedback
                             </button>
                         </div>
@@ -2604,6 +2613,7 @@ async function handleFeedbackSubmit(event) {
         renderHistory();
         renderRecentActivity();
         renderNotifications();
+        renderResidentFeedbackPrompts();
     } catch (error) {
         console.error("[PowerWatch] Feedback submitted but dashboard refresh failed:", error);
         showPowerWatchToast("Feedback was submitted, but the dashboard could not refresh.");
@@ -2704,6 +2714,39 @@ function renderDashboardData() {
     renderNotifications();
     renderResidentSupportRequests();
     renderPowerSaving();
+    renderResidentFeedbackPrompts();
+}
+
+function renderResidentFeedbackPrompts() {
+    const container = document.getElementById("resident-feedback-opportunities");
+    if (!container) return;
+
+    const pendingFeedback = getComplaints().filter(complaint =>
+        complaint.status === "Resolved" &&
+        !complaint.feedback &&
+        complaint.dbId !== undefined &&
+        complaint.dbId !== null
+    );
+
+    if (!pendingFeedback.length) {
+        container.innerHTML =
+            '<p class="resident-feedback-empty">No resolved outage reports are waiting for feedback right now.</p>';
+        return;
+    }
+
+    container.innerHTML = pendingFeedback.map(complaint => `
+        <article class="resident-feedback-item">
+            <div class="resident-feedback-ticket">
+                <strong>${escapeHTML(complaint.id || "Resolved outage")}</strong>
+                <span>${escapeHTML(complaint.locality || complaint.address || "Location not recorded")}</span>
+            </div>
+            <button type="button" class="btn resident-feedback-action"
+                data-feedback-ticket="${escapeHTML(complaint.id)}"
+                onclick="openFeedbackModal(this.dataset.feedbackTicket)">
+                ⭐ Rate &amp; Share
+            </button>
+        </article>
+    `).join("");
 }
 
 // Modals

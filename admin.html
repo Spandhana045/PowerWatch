@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PowerWatch | Admin Dashboard & Control Center</title>
-    <link rel="stylesheet" href="css/style.css?v=20261211-review">
+    <link rel="stylesheet" href="css/style.css?v=20261212-resident-reveal">
 </head>
 
 <body>
@@ -40,8 +40,18 @@
                 <input type="email" id="admin-username" class="form-input" placeholder="name@example.com" autocomplete="username" required>
 
                 <label class="form-label" for="admin-password">Password</label>
-                <input type="password" id="admin-password" class="form-input" placeholder="Enter your password"
-                    autocomplete="current-password" required>
+                <div class="password-input-wrap">
+                    <input type="password" id="admin-password" class="form-input" placeholder="Enter your password"
+                        autocomplete="current-password" required>
+                    <button type="button" class="password-visibility-toggle" data-password-toggle
+                        aria-label="Show password" aria-pressed="false" aria-controls="admin-password">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path class="password-eye-slash" d="m4 4 16 16"></path>
+                        </svg>
+                    </button>
+                </div>
 
                 <button type="submit" id="admin-login-submit-btn" class="portal-btn">
                     Access Admin Dashboard
@@ -671,6 +681,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
     <script src="js/data.js"></script>
+    <script src="js/password-visibility.js"></script>
     <script src="js/admin.js"></script>
 </body>
 

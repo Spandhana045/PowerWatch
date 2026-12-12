@@ -5,10 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PowerWatch | Community Power Support & Grievance Portal</title>
-    <link rel="stylesheet" href="css/style.css?v=20261211-recovery2">
+    <link rel="stylesheet" href="css/style.css?v=20261212-resident-dashboard">
+    <link rel="stylesheet" href="css/resident-theme.css?v=20261212-resident-theme">
 </head>
 
-<body>
+<body class="resident-portal">
 
     <!-- Main Navigation Header -->
     <header>
@@ -184,8 +185,18 @@
 
                     <div style="margin-bottom:14px;">
                         <label class="form-label" for="resident-password">Password *</label>
-                        <input id="resident-password" type="password" placeholder="Enter password" class="form-input"
-                            autocomplete="current-password" required>
+                        <div class="password-input-wrap">
+                            <input id="resident-password" type="password" placeholder="Enter password" class="form-input"
+                                autocomplete="current-password" required>
+                            <button type="button" class="password-visibility-toggle" data-password-toggle
+                                aria-label="Show password" aria-pressed="false" aria-controls="resident-password">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path class="password-eye-slash" d="m4 4 16 16"></path>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <button type="submit" class="portal-btn" id="auth-submit-btn">
@@ -348,6 +359,17 @@
             </div>
         </div>
 
+        <section class="resident-feedback-section" aria-labelledby="resident-feedback-heading">
+            <div class="resident-feedback-intro">
+                <span class="resident-feedback-kicker">RESIDENT FEEDBACK</span>
+                <h3 id="resident-feedback-heading">Share feedback on a resolved outage</h3>
+                <p>Your rating and comments help improve restoration service and field support.</p>
+            </div>
+            <div id="resident-feedback-opportunities" class="resident-feedback-opportunities" aria-live="polite">
+                <p class="resident-feedback-empty">Loading feedback opportunities…</p>
+            </div>
+        </section>
+
         <!-- Dashboard Navigation Tabs -->
         <div class="dash-nav-bar">
             <button class="dash-tab-btn active" id="tab-btn-report" onclick="switchDashboardTab('report')">
@@ -414,7 +436,7 @@
                     <div>
                         <label class="form-label" for="report-contact">Resident Contact Number</label>
                         <input type="tel" id="report-contact" class="form-input" readonly
-                            style="background:#f1f5f9;cursor:not-allowed;">
+                            style="cursor:not-allowed;">
                     </div>
 
                     <div>
@@ -784,7 +806,7 @@
                             <div>
                                 <label class="form-label" for="maint-contact">Reporter Mobile Number</label>
                                 <input type="tel" id="maint-contact" class="form-input" readonly
-                                    style="background:#f1f5f9;cursor:not-allowed;">
+                                    style="cursor:not-allowed;">
                             </div>
 
                             <!-- Issue Description -->
@@ -1590,7 +1612,9 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
     <script src="js/data.js"></script>
-    <script src="js/app.js?v=20261211-recovery"></script>
+    <script src="js/password-visibility.js"></script>
+    <script src="js/scroll-reveal.js?v=20261212-resident-only-2"></script>
+    <script src="js/app.js?v=20261212-resident-dashboard"></script>
 </body>
 
 </html>
