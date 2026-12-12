@@ -186,31 +186,10 @@
                         <label class="form-label" for="resident-password">Password *</label>
                         <input id="resident-password" type="password" placeholder="Enter password" class="form-input"
                             autocomplete="current-password" required>
-                        <a id="resident-forgot-password-link" class="forgot-password-link" href="#resident-password-recovery"
-                            onclick="showResidentPasswordRecovery(); return false;">Forgot Password?</a>
                     </div>
 
                     <button type="submit" class="portal-btn" id="auth-submit-btn">
                         Login
-                    </button>
-                </form>
-
-                <form id="resident-password-recovery-form" class="resident-password-recovery-form" hidden
-                    onsubmit="handleResidentPasswordRecovery(event)">
-                    <label class="form-label" for="resident-recovery-mobile">Registered Mobile Number</label>
-                    <input id="resident-recovery-mobile" class="form-input" type="tel" inputmode="numeric"
-                        autocomplete="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
-                        required>
-                    <p class="recovery-form-hint">
-                        If this mobile number has a verified recovery email, we’ll send a password-reset link.
-                    </p>
-                    <button type="submit" class="portal-btn" id="resident-password-recovery-submit">
-                        Send Reset Link
-                    </button>
-                    <p id="resident-password-recovery-message" class="recovery-status" role="status"
-                        aria-live="polite"></p>
-                    <button type="button" class="btn btn-outline recovery-back-button" onclick="showLogin()">
-                        Back to Login
                     </button>
                 </form>
 
@@ -270,32 +249,6 @@
                 </button>
             </div>
         </div>
-
-        <section class="resident-recovery-card" aria-labelledby="resident-recovery-heading">
-            <div class="resident-recovery-copy">
-                <h3 id="resident-recovery-heading">Account Recovery</h3>
-                <p id="resident-recovery-email-status" class="recovery-status" role="status" aria-live="polite"></p>
-            </div>
-            <form id="resident-recovery-email-form" onsubmit="handleResidentRecoveryEmailSubmit(event)">
-                <div class="resident-recovery-fields">
-                    <div>
-                        <label class="form-label" for="resident-recovery-email">Recovery Email</label>
-                        <input id="resident-recovery-email" class="form-input" type="email" maxlength="254"
-                            autocomplete="email" placeholder="you@example.com" required>
-                    </div>
-                    <div>
-                        <label class="form-label" for="resident-recovery-current-password">Current Password</label>
-                        <input id="resident-recovery-current-password" class="form-input" type="password"
-                            autocomplete="current-password" required>
-                    </div>
-                </div>
-                <div class="resident-recovery-actions">
-                    <p class="recovery-form-hint">We’ll email a one-time verification link before using this address.</p>
-                    <button type="submit" class="btn" id="resident-recovery-email-submit">Verify Email</button>
-                </div>
-                <p id="resident-recovery-email-message" class="recovery-status" role="status" aria-live="polite"></p>
-            </form>
-        </section>
 
         <!-- Resident Quick Overview Stats (Complaints, Bills & Maintenance) -->
         <div class="dash-stats">

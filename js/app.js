@@ -114,8 +114,6 @@ async function displaySurveySummary() {
 // ==========================================
 function showRegistration() {
     document.getElementById("resident-auth-form").hidden = false;
-    document.getElementById("resident-password-recovery-form").hidden = true;
-    document.getElementById("resident-forgot-password-link").hidden = true;
     document.getElementById("toggle-form-text").hidden = false;
     document.querySelector(".demo-login-box").hidden = false;
     document.getElementById("form-title").innerText = "Resident Registration";
@@ -134,12 +132,8 @@ function showRegistration() {
 
 function showLogin() {
     document.getElementById("resident-auth-form").hidden = false;
-    document.getElementById("resident-password-recovery-form").hidden = true;
-    document.getElementById("resident-forgot-password-link").hidden = false;
     document.getElementById("toggle-form-text").hidden = false;
     document.querySelector(".demo-login-box").hidden = false;
-    const recoveryMessage = document.getElementById("resident-password-recovery-message");
-    if (recoveryMessage) recoveryMessage.innerText = "";
     document.getElementById("form-title").innerText = "Resident Login";
     document.getElementById("form-subtitle").innerText = "Enter your registered mobile credentials";
     document.getElementById("name-field-group").style.display = "none";
@@ -152,55 +146,6 @@ function showLogin() {
     document.getElementById("toggle-form-text").innerHTML =
         'New resident? <a href="#" onclick="showRegistration();return false;" style="color:#1765c1;font-weight:600;text-decoration:none;">Register here</a>';
     document.getElementById("login-message").innerText = "";
-}
-
-function showResidentPasswordRecovery() {
-    const mobile = document.getElementById("resident-mobile").value.trim();
-    document.getElementById("form-title").innerText = "Reset Your Password";
-    document.getElementById("form-subtitle").innerText = "Enter the mobile number used for your resident account";
-    document.getElementById("resident-auth-form").hidden = true;
-    document.getElementById("resident-password-recovery-form").hidden = false;
-    document.getElementById("toggle-form-text").hidden = true;
-    document.querySelector(".demo-login-box").hidden = true;
-    document.getElementById("resident-recovery-mobile").value = mobile;
-    document.getElementById("resident-password-recovery-message").innerText = "";
-    document.getElementById("resident-recovery-mobile").focus();
-}
-
-async function handleResidentPasswordRecovery(event) {
-    event.preventDefault();
-    const mobile = document.getElementById("resident-recovery-mobile").value.trim();
-    const message = document.getElementById("resident-password-recovery-message");
-    const submitButton = document.getElementById("resident-password-recovery-submit");
-    message.style.color = "#475569";
-
-    if (!/^[0-9]{10}$/.test(mobile)) {
-        message.style.color = "#dc2626";
-        message.innerText = "Enter a valid 10-digit mobile number.";
-        return;
-    }
-    if (typeof supabaseClient === "undefined") {
-        message.style.color = "#dc2626";
-        message.innerText = "Password recovery is unavailable right now. Please contact support.";
-        return;
-    }
-
-    try {
-        submitButton.disabled = true;
-        const { error } = await supabaseClient.functions.invoke("resident-recovery", {
-            body: { action: "request-reset", mobile }
-        });
-        if (error) throw error;
-
-        message.style.color = "#15803d";
-        message.innerText =
-            "If a resident account with a verified recovery email matches those details, a reset link will be sent. If no email arrives, contact support.";
-    } catch {
-        message.style.color = "#dc2626";
-        message.innerText = "We couldn't process the request. Please try again later or contact support.";
-    } finally {
-        submitButton.disabled = false;
-    }
 }
 
 function handleAuthSubmit(event) {
@@ -362,7 +307,7 @@ async function residentLogin() {
 
         let { data: profile, error: profileError } = await supabaseClient
             .from("residents")
-            .select("id, user_id, name, mobile, role, consumer_id, locality, address, recovery_email, recovery_email_verified_at")
+            .select("id, user_id, name, mobile, role, consumer_id, locality, address")
             .eq("user_id", data.user.id)
             .maybeSingle();
         if (profileError) throw profileError;
@@ -417,7 +362,7 @@ async function restoreSupabaseResidentSession() {
 
         let { data: profile, error: profileError } = await supabaseClient
             .from("residents")
-            .select("id, user_id, name, mobile, role, consumer_id, locality, address, recovery_email, recovery_email_verified_at")
+            .select("id, user_id, name, mobile, role, consumer_id, locality, address")
             .eq("user_id", data.session.user.id)
             .maybeSingle();
         if (profileError) throw profileError;
@@ -462,69 +407,6 @@ function setResidentSession(profile) {
     applyLoggedInUI(profile);
 }
 
-function renderResidentRecoveryEmail(profile) {
-    const status = document.getElementById("resident-recovery-email-status");
-    const emailInput = document.getElementById("resident-recovery-email");
-    const message = document.getElementById("resident-recovery-email-message");
-    const currentPassword = document.getElementById("resident-recovery-current-password");
-    if (!status || !emailInput) return;
-
-    emailInput.value = profile.recovery_email || "";
-    if (profile.recovery_email && profile.recovery_email_verified_at) {
-        status.innerText =
-            `Verified recovery email: ${profile.recovery_email}. A new address must be verified before it replaces this one.`;
-        status.style.color = "#15803d";
-    } else {
-        status.innerText = "No verified recovery email is on file. Add one now so you can recover your account later.";
-        status.style.color = "#475569";
-    }
-
-    if (message) message.innerText = "";
-    if (currentPassword) currentPassword.value = "";
-}
-
-async function handleResidentRecoveryEmailSubmit(event) {
-    event.preventDefault();
-    const email = document.getElementById("resident-recovery-email").value.trim();
-    const currentPassword = document.getElementById("resident-recovery-current-password").value;
-    const message = document.getElementById("resident-recovery-email-message");
-    const submitButton = document.getElementById("resident-recovery-email-submit");
-    message.style.color = "#475569";
-
-    if (!email || !currentPassword) {
-        message.style.color = "#dc2626";
-        message.innerText = "Enter a recovery email and confirm your current password.";
-        return;
-    }
-    if (typeof supabaseClient === "undefined") {
-        message.style.color = "#dc2626";
-        message.innerText = "Recovery email setup is unavailable right now. Please contact support.";
-        return;
-    }
-
-    try {
-        submitButton.disabled = true;
-        const { data, error } = await supabaseClient.functions.invoke("resident-recovery", {
-            body: { action: "save-email", email, currentPassword }
-        });
-        if (error) {
-            const status = error.context && error.context.status;
-            if (status === 401) throw new Error("Current password could not be verified. Sign in again and retry.");
-            if (status === 429) throw new Error("Too many requests. Please wait before trying again.");
-            throw new Error("Unable to send a verification link. Please try again later.");
-        }
-
-        message.style.color = "#15803d";
-        message.innerText = data.message;
-        document.getElementById("resident-recovery-current-password").value = "";
-    } catch (error) {
-        message.style.color = "#dc2626";
-        message.innerText = error.message || "Unable to set up a recovery email. Please try again.";
-    } finally {
-        submitButton.disabled = false;
-    }
-}
-
 function checkLoginState() {
     clearResidentSession();
 }
@@ -553,7 +435,6 @@ async function applyLoggedInUI(profile) {
     if (localityElem) localityElem.innerText = profile.locality || profile.address || "Location not recorded";
     const consumerIdElem = document.getElementById("resident-consumer-id");
     if (consumerIdElem) consumerIdElem.innerText = "Consumer ID: " + (profile.consumer_id || "Not recorded");
-    renderResidentRecoveryEmail(profile);
 
     const navUser = document.getElementById("nav-user-name");
     if (navUser) navUser.innerText = "👤 " + name;

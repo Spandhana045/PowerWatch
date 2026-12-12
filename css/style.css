@@ -325,118 +325,8 @@ textarea:focus-visible {
     margin-bottom: 22px;
 }
 
-.forgot-password-link {
-    display: block;
-    margin: -8px 0 6px;
-    color: var(--accent-blue);
-    font-size: 13px;
-    font-weight: 600;
-    text-align: right;
-    text-decoration: none;
-}
-
-.forgot-password-link[hidden] {
-    display: none !important;
-}
-
-.forgot-password-link:hover {
-    color: var(--accent-blue-hover);
-    text-decoration: underline;
-}
-
-.resident-password-recovery-form[hidden],
 #resident-auth-form[hidden] {
     display: none;
-}
-
-.recovery-form-hint {
-    margin: -8px 0 14px;
-    color: var(--text-muted);
-    font-size: 12.5px;
-}
-
-.recovery-status {
-    min-height: 20px;
-    margin: 10px 0;
-    color: var(--text-muted);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.recovery-back-button {
-    width: 100%;
-}
-
-.recovery-page {
-    max-width: 600px;
-    min-height: 65vh;
-    margin: 36px auto 60px;
-    padding: 0 20px;
-}
-
-.recovery-page .portal-container {
-    margin: 0 auto;
-}
-
-.recovery-page [hidden] {
-    display: none !important;
-}
-
-.recovery-login-link {
-    display: block;
-    margin-top: 12px;
-    text-align: center;
-    text-decoration: none;
-}
-
-.resident-recovery-card {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: start;
-    gap: 20px;
-    max-width: 1180px;
-    margin: 0 auto 22px;
-    padding: 20px 24px;
-    background: white;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(16, 43, 85, 0.05);
-}
-
-.resident-recovery-copy h3 {
-    margin-bottom: 5px;
-    color: var(--primary-navy);
-    font-size: 18px;
-}
-
-.resident-recovery-copy .recovery-status {
-    margin: 0;
-}
-
-.resident-recovery-fields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.resident-recovery-fields .form-input {
-    margin-bottom: 8px;
-}
-
-.resident-recovery-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-}
-
-.resident-recovery-actions .recovery-form-hint {
-    margin: 0;
-}
-
-.resident-recovery-actions .btn {
-    flex-shrink: 0;
 }
 
 .form-label {
@@ -1718,24 +1608,6 @@ footer a:hover {
     .support-form-actions {
         align-items: stretch;
         flex-direction: column;
-    }
-
-    .resident-recovery-card {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 18px;
-    }
-
-    .resident-recovery-fields {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .resident-recovery-actions {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .resident-recovery-actions .btn {
-        width: 100%;
     }
 
     .dash-banner {
