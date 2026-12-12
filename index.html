@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerWatch | Community Power Support & Grievance Portal</title>
+    <link rel="stylesheet" href="css/style.css?v=20261211-recovery2">
+</head>
+
+<body>
+
+    <!-- Main Navigation Header -->
+    <header>
+        <h2>
+            <a href="index.html">⚡ PowerWatch</a>
+        </h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Services</a>
+            <a href="#support-section">Support</a>
+            <a href="#power-saving-section">Power Saving</a>
+            <a href="#research-section">Research & Surveys</a>
+            <a href="#resident-portal-section" id="nav-portal-link" class="nav-btn">Resident Portal</a>
+            <!-- 4. Navigation Connected to Admin Portal -->
+            <a href="admin.html" id="nav-admin-btn" class="nav-admin-btn">⚙️ Admin Portal</a>
+            <span id="nav-logged-in-badge" style="display:none;align-items:center;gap:10px;">
+                <span id="nav-user-name" style="color:#dbeafe;font-size:14px;font-weight:600;"></span>
+                <button onclick="residentLogout()"
+                    style="background:#ef4444;color:white;border:none;padding:5px 12px;border-radius:6px;font-size:13px;cursor:pointer;font-weight:600;">Logout</button>
+            </span>
+        </nav>
+    </header>
+
+    <main>
+    <!-- Homepage Hero Section -->
+    <section class="hero" id="home">
+        <h1>Power Outage Reporting & Tracking</h1>
+        <p>
+            Report electricity problems, track grievance status, manage monthly electricity bills, and lodge maintenance
+            requests
+            in Munnekollal, Marathahalli.
+        </p>
+        <div class="hero-actions">
+            <a href="#features" class="btn">Explore Services</a>
+            <button onclick="goToPortalAction('report')" class="btn btn-outline">Report Power Outage</button>
+            <button onclick="goToPortalAction('maintenance')" class="btn btn-outline"
+                style="background:#1765c1;color:white;">🛠️ Request Maintenance</button>
+            <button onclick="goToPortalAction('bills')" class="btn btn-outline"
+                style="background:#102b55;color:white;">💳 Pay Electricity Bill</button>
+            <a href="#power-saving-section" class="btn btn-outline">💡 Save Energy</a>
+            <a href="admin.html" id="hero-admin-btn" class="btn btn-outline" style="border-color:#f59e0b;color:#f59e0b;font-weight:600;">⚙️ Admin Portal</a>
+        </div>
+    </section>
+
+    <!-- Homepage Services Section -->
+    <section class="features" id="features">
+        <h2>Our Services</h2>
+        <p class="features-subtitle">Fast, transparent electricity grievance reporting, infrastructure maintenance, and
+            utility bill management
+        </p>
+
+        <div class="cards">
+            <a class="card" href="#resident-portal-section" onclick="goToPortalAction('report'); return false;">
+                <h3>📝 Report Outage</h3>
+                <p>Record and track electricity complaints in the resident portal.</p>
+                <span class="card-link">Report Now &rarr;</span>
+            </a>
+
+            <a class="card" href="#resident-portal-section" onclick="goToPortalAction('track'); return false;">
+                <h3>🔍 Track Complaint</h3>
+                <p>Check your complaint status, assigned lineman, and estimated restoration time.</p>
+                <span class="card-link">Check Status &rarr;</span>
+            </a>
+
+            <a class="card" href="#resident-portal-section" onclick="goToPortalAction('bills'); return false;">
+                <h3>💳 Electricity Bills</h3>
+                <p>View monthly consumption, units consumed, check due dates, and track payment status.</p>
+                <span class="card-link">Manage Bills &rarr;</span>
+            </a>
+
+            <!-- Maintenance Management Service Card -->
+            <a class="card" href="#resident-portal-section" onclick="goToPortalAction('maintenance'); return false;">
+                <h3>🛠️ Maintenance Request</h3>
+                <p>Report damaged wires, transformer, meter, or streetlight problems with supporting photo upload.</p>
+                <span class="card-link">Request Repair &rarr;</span>
+            </a>
+
+            <a class="card" href="#map-modal" aria-haspopup="dialog" onclick="openOutageMapModal(); return false;">
+                <h3>🗺️ Outage Map</h3>
+                <p>View affected localities, active grid repairs, and scheduled feeder maintenance.</p>
+                <span class="card-link">View Zones &rarr;</span>
+            </a>
+
+            <a class="card" href="#resident-portal-section" onclick="goToPortalAction('history'); return false;">
+                <h3>📋 Outage History</h3>
+                <p>View previous complaints, restoration durations, and historical resolutions.</p>
+                <span class="card-link">View Log &rarr;</span>
+            </a>
+
+            <a class="card" href="#power-saving-section" onclick="goToPowerSaving(); return false;">
+                <h3>💡 Power Saving</h3>
+                <p>Daily energy-saving tips, a household checklist, and practical ways to lower electricity use.</p>
+                <span class="card-link">Explore Tips &rarr;</span>
+            </a>
+
+            <a class="card" href="#support-section" onclick="goToSupportForm(); return false;">
+                <h3>🛟 Resident Support</h3>
+                <p>Ask a question or submit a support request and track its status from your dashboard.</p>
+                <span class="card-link">Get Support &rarr;</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="support-section" id="support-section" aria-labelledby="support-heading">
+        <div class="support-form-card">
+            <div class="support-section-heading">
+                <span class="support-heading-icon">🛟</span>
+                <div>
+                    <h2 id="support-heading">Resident Support</h2>
+                    <p>Send us a question or complaint. We’ll create a ticket you can follow from your resident dashboard.</p>
+                </div>
+            </div>
+
+            <form id="resident-support-form" onsubmit="handleSupportRequestSubmit(event)">
+                <div class="support-form-grid">
+                    <div>
+                        <label class="form-label" for="support-resident-name">Resident Name *</label>
+                        <input type="text" id="support-resident-name" class="form-input" maxlength="80"
+                            placeholder="Your full name" autocomplete="name" required>
+                    </div>
+                    <div>
+                        <label class="form-label" for="support-resident-mobile">Mobile Number *</label>
+                        <input type="tel" id="support-resident-mobile" class="form-input" maxlength="10"
+                            placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric"
+                            pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="support-form-full">
+                        <label class="form-label" for="support-category">Issue Category *</label>
+                        <select id="support-category" class="form-select" required>
+                            <option value="">Select a category</option>
+                            <option value="Login Problem">Login Problem</option>
+                            <option value="Complaint Status">Complaint Status</option>
+                            <option value="Electricity Bill">Electricity Bill</option>
+                            <option value="Power Saving">Power Saving</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="support-form-full">
+                        <label class="form-label" for="support-message">Message *</label>
+                        <textarea id="support-message" class="form-textarea" rows="5" maxlength="1200"
+                            placeholder="Describe your question or complaint so our team can help." required></textarea>
+                    </div>
+                </div>
+                <div class="support-form-actions">
+                    <p id="support-form-message" class="support-form-message" role="status" aria-live="polite"></p>
+                    <button type="submit" class="btn">Submit Support Request</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Resident Portal & Authentication Section -->
+    <section id="resident-portal-section" style="padding:10px 0;">
+        <div id="resident-login">
+            <h2>Resident Portal</h2>
+
+            <div class="portal-container">
+                <h3 id="form-title">Resident Login</h3>
+                <p class="subtitle" id="form-subtitle">Enter your registered mobile credentials</p>
+
+                <form id="resident-auth-form" onsubmit="handleAuthSubmit(event); return false;">
+                    <div id="name-field-group" style="display:none;margin-bottom:12px;">
+                        <label class="form-label" for="resident-name">Full Name *</label>
+                        <input id="resident-name" type="text" placeholder="e.g. Your name" class="form-input"
+                            autocomplete="name">
+                    </div>
+
+                    <div style="margin-bottom:12px;">
+                        <label class="form-label" for="resident-mobile">Mobile Number *</label>
+                        <input id="resident-mobile" type="tel" placeholder="10-digit mobile number" class="form-input"
+                            autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <label class="form-label" for="resident-password">Password *</label>
+                        <input id="resident-password" type="password" placeholder="Enter password" class="form-input"
+                            autocomplete="current-password" required>
+                        <a id="resident-forgot-password-link" class="forgot-password-link" href="#resident-password-recovery"
+                            onclick="showResidentPasswordRecovery(); return false;">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="portal-btn" id="auth-submit-btn">
+                        Login
+                    </button>
+                </form>
+
+                <form id="resident-password-recovery-form" class="resident-password-recovery-form" hidden
+                    onsubmit="handleResidentPasswordRecovery(event)">
+                    <label class="form-label" for="resident-recovery-mobile">Registered Mobile Number</label>
+                    <input id="resident-recovery-mobile" class="form-input" type="tel" inputmode="numeric"
+                        autocomplete="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
+                        required>
+                    <p class="recovery-form-hint">
+                        If this mobile number has a verified recovery email, we’ll send a password-reset link.
+                    </p>
+                    <button type="submit" class="portal-btn" id="resident-password-recovery-submit">
+                        Send Reset Link
+                    </button>
+                    <p id="resident-password-recovery-message" class="recovery-status" role="status"
+                        aria-live="polite"></p>
+                    <button type="button" class="btn btn-outline recovery-back-button" onclick="showLogin()">
+                        Back to Login
+                    </button>
+                </form>
+
+                <p id="toggle-form-text" style="margin-top:15px;text-align:center;font-size:14px;color:#475569;">
+                    New resident?
+                    <a href="#" onclick="showRegistration();return false;"
+                        style="color:#1765c1;font-weight:600;text-decoration:none;">Register here</a>
+                </p>
+
+                <p id="login-message" role="status" aria-live="polite"></p>
+
+                <!-- Registration shortcut -->
+                <div class="demo-login-box">
+                    <span style="font-size:12.5px;color:#64748b;">New to PowerWatch?</span><br>
+                    <button type="button" class="btn-demo" onclick="startResidentRegistration()">
+                        📝 Create Resident Account
+                    </button>
+                </div>
+
+                <!-- Admin Link Helper -->
+                <div
+                    style="margin-top:14px;text-align:center;font-size:13px;border-top:1px dashed #cbd5e1;padding-top:10px;">
+                    <span style="color:#64748b;">Substation Admin?</span>
+                    <a href="admin.html" id="login-admin-link"
+                        style="color:#1765c1;font-weight:700;text-decoration:none;margin-left:4px;">Open Admin Dashboard
+                        &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 2. RESIDENT DASHBOARD SECTION                  -->
+    <!-- ============================================== -->
+    <section id="resident-dashboard">
+        <!-- 1. Welcome Message with Resident Name & Quick Bar -->
+        <div class="dash-banner">
+            <div class="dash-banner-left">
+                <h2>Welcome back, <span id="dash-resident-name">Resident</span> 👋</h2>
+                <p>
+                    <span>📍 <span id="resident-locality">Location not recorded</span></span>
+                    <span class="dash-tag" id="resident-consumer-id">Consumer ID: Not recorded</span>
+                </p>
+            </div>
+            <div class="dash-banner-right">
+                <button class="dash-btn-banner-link" onclick="switchDashboardTab('bills')">
+                    💳 Current Bill: <strong id="banner-bill-amount" style="margin-left:4px;">—</strong>
+                    <span id="banner-bill-status-pill" class="notif-badge-pill"
+                        style="background:#f59e0b;margin-left:4px;">Due</span>
+                </button>
+                <button class="dash-btn-notif" onclick="switchDashboardTab('notifications')">
+                    🔔 Notifications
+                    <span class="notif-badge-pill" id="banner-notif-count">2</span>
+                </button>
+                <button class="dash-btn-logout" onclick="residentLogout()">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+
+        <section class="resident-recovery-card" aria-labelledby="resident-recovery-heading">
+            <div class="resident-recovery-copy">
+                <h3 id="resident-recovery-heading">Account Recovery</h3>
+                <p id="resident-recovery-email-status" class="recovery-status" role="status" aria-live="polite"></p>
+            </div>
+            <form id="resident-recovery-email-form" onsubmit="handleResidentRecoveryEmailSubmit(event)">
+                <div class="resident-recovery-fields">
+                    <div>
+                        <label class="form-label" for="resident-recovery-email">Recovery Email</label>
+                        <input id="resident-recovery-email" class="form-input" type="email" maxlength="254"
+                            autocomplete="email" placeholder="you@example.com" required>
+                    </div>
+                    <div>
+                        <label class="form-label" for="resident-recovery-current-password">Current Password</label>
+                        <input id="resident-recovery-current-password" class="form-input" type="password"
+                            autocomplete="current-password" required>
+                    </div>
+                </div>
+                <div class="resident-recovery-actions">
+                    <p class="recovery-form-hint">We’ll email a one-time verification link before using this address.</p>
+                    <button type="submit" class="btn" id="resident-recovery-email-submit">Verify Email</button>
+                </div>
+                <p id="resident-recovery-email-message" class="recovery-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Resident Quick Overview Stats (Complaints, Bills & Maintenance) -->
+        <div class="dash-stats">
+            <div class="stat-card" style="cursor:pointer;" onclick="switchDashboardTab('bills')">
+                <div class="stat-icon" style="background:#e0f2fe;color:#0284c7;">💳</div>
+                <div class="stat-info">
+                    <h4 id="stat-bill-amount">—</h4>
+                    <p id="stat-bill-status-sub">No billing record</p>
+                </div>
+            </div>
+            <div class="stat-card" style="cursor:pointer;" onclick="switchDashboardTab('maintenance')">
+                <div class="stat-icon" style="background:#fef3c7;color:#b45309;">🛠️</div>
+                <div class="stat-info">
+                    <h4 id="stat-maint-count">1 Active</h4>
+                    <p>Maintenance Requests</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📌</div>
+                <div class="stat-info">
+                    <h4 id="stat-active-count">1</h4>
+                    <p>Active Outages</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#dcfce7;color:#15803d;">✅</div>
+                <div class="stat-info">
+                    <h4 id="stat-resolved-count">3</h4>
+                    <p>Resolved Outages</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#ede9fe;color:#6d28d9;">🔔</div>
+                <div class="stat-info">
+                    <h4 id="stat-notif-count">2</h4>
+                    <p>Area Alerts & Notices</p>
+                </div>
+            </div>
+            <div class="stat-card" style="cursor:pointer;" onclick="switchDashboardTab('powersaving')">
+                <div class="stat-icon" style="background:#fef9c3;color:#a16207;">💡</div>
+                <div class="stat-info">
+                    <h4>225 kWh</h4>
+                    <p>Power Saving (-6.2%)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. RESIDENT DASHBOARD COMPLAINT SUMMARY & RECENT ACTIVITY -->
+        <div class="dash-overview-container">
+            <div class="dash-overview-grid">
+                <!-- Complaint Summary Card -->
+                <div class="complaint-summary-card">
+                    <div class="complaint-summary-header">
+                        <h4>📊 Power Outage Complaints Summary</h4>
+                        <button class="btn btn-outline btn-sm" onclick="switchDashboardTab('report')">⚡ + Report
+                            Outage</button>
+                    </div>
+                    <div class="complaint-stat-pills">
+                        <div class="summary-pill-box submitted"
+                            onclick="switchDashboardTab('track');filterComplaintsByStatus('Submitted');"
+                            style="cursor:pointer;" title="Click to filter Submitted complaints">
+                            <div class="pill-num" id="sum-submitted-count">1</div>
+                            <div class="pill-label">⏳ Submitted</div>
+                        </div>
+                        <div class="summary-pill-box in-progress"
+                            onclick="switchDashboardTab('track');filterComplaintsByStatus('In Progress');"
+                            style="cursor:pointer;" title="Click to filter In Progress complaints">
+                            <div class="pill-num" id="sum-progress-count">1</div>
+                            <div class="pill-label">🔧 In Progress</div>
+                        </div>
+                        <div class="summary-pill-box resolved"
+                            onclick="switchDashboardTab('track');filterComplaintsByStatus('Resolved');"
+                            style="cursor:pointer;" title="Click to filter Resolved complaints">
+                            <div class="pill-num" id="sum-resolved-count">2</div>
+                            <div class="pill-label">✅ Resolved</div>
+                        </div>
+                    </div>
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f8fafc;border-radius:8px;font-size:13px;color:#475569;">
+                        <span>Total Registered Complaints: <strong id="sum-total-count"
+                                style="color:#102b55;">4</strong></span>
+                        <a href="#" onclick="switchDashboardTab('track');return false;"
+                            style="color:#1765c1;font-weight:600;text-decoration:none;">View All In Tracking &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Card -->
+                <div class="recent-activity-card">
+                    <div class="complaint-summary-header">
+                        <h4>⏱️ Recent Community & Account Activity</h4>
+                        <span style="font-size:12px;color:#64748b;">Recent Updates</span>
+                    </div>
+                    <div class="activity-feed-list" id="dashboard-activity-feed">
+                        <!-- Populated via renderRecentActivity() -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Navigation Tabs -->
+        <div class="dash-nav-bar">
+            <button class="dash-tab-btn active" id="tab-btn-report" onclick="switchDashboardTab('report')">
+                📝 Report Outage
+            </button>
+            <button class="dash-tab-btn" id="tab-btn-track" onclick="switchDashboardTab('track')">
+                🔍 Track Outages & Status
+            </button>
+            <button class="dash-tab-btn" id="tab-btn-bills" onclick="switchDashboardTab('bills')">
+                💳 Electricity Bills <span id="tab-bill-badge"
+                    style="font-size:11px;background:#f59e0b;color:white;padding:2px 7px;border-radius:10px;margin-left:5px;">Due</span>
+            </button>
+            <!-- 1. Maintenance Management Module Tab -->
+            <button class="dash-tab-btn" id="tab-btn-maintenance" onclick="switchDashboardTab('maintenance')">
+                🛠️ Maintenance (<span id="tab-maint-count">1</span>)
+            </button>
+            <button class="dash-tab-btn" id="tab-btn-history" onclick="switchDashboardTab('history')">
+                📋 Outage History
+            </button>
+            <button class="dash-tab-btn" id="tab-btn-powersaving" onclick="switchDashboardTab('powersaving')">
+                💡 Power Saving
+            </button>
+            <button class="dash-tab-btn" id="tab-btn-notifications" onclick="switchDashboardTab('notifications')">
+                🔔 Notifications (<span id="tab-notif-count">2</span>)
+            </button>
+            <button class="dash-tab-btn" id="tab-btn-support" onclick="switchDashboardTab('support')">
+                🛟 Support Requests
+            </button>
+            <button class="dash-tab-btn" id="tab-btn-map" onclick="openOutageMapModal()">
+                🗺️ Outage Map
+            </button>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TAB 1: Report New Power Outage                 -->
+        <!-- ============================================== -->
+        <div class="dash-panel active" id="panel-report">
+            <div class="panel-header">
+                <div>
+                    <h3>📝 Report a Power Outage</h3>
+                <p>Record and submit a power outage report.</p>
+                </div>
+            </div>
+
+            <form id="outage-report-form" onsubmit="handleOutageSubmit(event)">
+                <div class="report-grid">
+                    <div>
+                        <label class="form-label" for="report-type">Outage Category *</label>
+                        <select id="report-type" class="form-select" required>
+                            <option value="Complete Blackout">Total Blackout (Complete Power Loss)</option>
+                            <option value="Single Phase Failure">Single Phase / Partial Phase Drop</option>
+                            <option value="Low Voltage">Low Voltage / Appliance Humming</option>
+                            <option value="Voltage Fluctuations">High Voltage Surge / Fluctuation</option>
+                            <option value="Transformer Sparking">Transformer Sparking / Blown Fuse</option>
+                            <option value="Streetlight Failure">Community Streetlight Outage</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="report-time">Outage Observed Since *</label>
+                        <input type="datetime-local" id="report-time" class="form-input" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="report-contact">Resident Contact Number</label>
+                        <input type="tel" id="report-contact" class="form-input" readonly
+                            style="background:#f1f5f9;cursor:not-allowed;">
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="report-locality">Locality / Sector *</label>
+                        <input type="text" id="report-locality" class="form-input"
+                            value="Munnekollal, Marathahalli, Bengaluru" required>
+                    </div>
+
+                    <div class="full-width">
+                        <label class="form-label" for="report-address">Street Address / Apartment & Landmark *</label>
+                        <input type="text" id="report-address" class="form-input"
+                            placeholder="e.g. Flat 302, Sai Residency, 4th Cross, Near Shiva Temple" required>
+                    </div>
+
+                    <div class="full-width">
+                        <label class="form-label">Urgency & Severity Level</label>
+                        <div class="priority-options">
+                            <label class="priority-label">
+                                <input type="radio" name="report-priority" value="Standard" checked>
+                                <span>🟡 Standard Residential Outage</span>
+                            </label>
+                            <label class="priority-label">
+                                <input type="radio" name="report-priority" value="Urgent">
+                                <span>🟠 Urgent (Elderly / Medical Equipment at Home)</span>
+                            </label>
+                            <label class="priority-label">
+                                <input type="radio" name="report-priority" value="Emergency Hazard">
+                                <span>🔴 Critical Hazard (Sparking Wire / Smoke)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="full-width">
+                        <label class="form-label" for="report-description">Complaint Remarks & Description *</label>
+                        <textarea id="report-description" class="form-textarea" rows="3" required
+                            placeholder="Provide any additional details (e.g. heard loud transformer pop sound, neighbors also affected)..."></textarea>
+                    </div>
+
+                    <!-- 4. Upload Supporting Outage Photo -->
+                    <div class="full-width">
+                        <label class="form-label">Upload Supporting Outage Photo (Optional Photo of Sparking Wire,
+                            Transformer, or Dark Area)</label>
+                        <input type="file" id="outage-photo-input" accept="image/*" style="display:none;"
+                            onchange="handleOutagePhotoUpload(event)">
+
+                        <div class="outage-upload-dropzone" role="button" tabindex="0"
+                            aria-label="Upload an outage photo" aria-controls="outage-photo-input"
+                            onclick="document.getElementById('outage-photo-input').click()"
+                            onkeydown="handlePhotoDropzoneKeydown(event, 'outage-photo-input')"
+                            ondragenter="handlePhotoDragOver(event)" ondragover="handlePhotoDragOver(event)"
+                            ondragleave="handlePhotoDragLeave(event)"
+                            ondrop="handlePhotoDrop(event, handleOutagePhotoUpload)">
+                            <div style="font-size:30px;margin-bottom:6px;">📷</div>
+                            <div style="font-weight:700;color:#102b55;font-size:14.5px;margin-bottom:3px;">
+                                Click or Drag to Attach Supporting Outage Photo
+                            </div>
+                            <div style="font-size:12px;color:#64748b;">
+                                Supports JPG, PNG, WebP up to 5MB. Photos assist the field dispatch crew with prompt
+                                diagnosis.
+                            </div>
+                        </div>
+
+                        <!-- Live Photo Preview Box -->
+                        <div id="outage-preview-box" class="outage-preview-container">
+                            <img id="outage-preview-img" class="outage-preview-img" alt="Outage Preview">
+                            <div style="flex:1;">
+                                <div style="font-size:13.5px;font-weight:700;color:#102b55;"
+                                    id="outage-preview-filename">outage_photo.jpg</div>
+                                <div style="font-size:12px;color:#15803d;" id="outage-preview-status">✓ Photo attached
+                                    ready for submission</div>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm"
+                                style="color:#ef4444;border-color:#fca5a5;" onclick="removeOutagePhoto()">
+                                Remove Photo
+                            </button>
+                        </div>
+
+                        <!-- Quick Presets for Demo Testing Convenience -->
+                        <div
+                            style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:#64748b;margin-top:6px;">
+                            <span>Quick Photos:</span>
+                            <button type="button" class="btn-demo" style="margin:0;padding:4px 9px;"
+                                onclick="useOutagePresetPhoto('wires')">⚡ Sparking Wire Sample</button>
+                            <button type="button" class="btn-demo" style="margin:0;padding:4px 9px;"
+                                onclick="useOutagePresetPhoto('transformer')">🔌 Transformer Fault Sample</button>
+                            <button type="button" class="btn-demo" style="margin:0;padding:4px 9px;"
+                                onclick="useOutagePresetPhoto('meter')">⏱️ Burnt Meter Sample</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                    <button type="submit" class="btn" style="padding:14px 28px;font-size:15.5px;">
+                        ⚡ Submit Outage Report
+                    </button>
+                    <button type="reset" class="btn btn-outline" style="padding:12px 20px;"
+                        onclick="removeOutagePhoto()">
+                        Reset Form
+                    </button>
+                    <span style="font-size:13px;color:#64748b;">A unique ticket and in-app notification will be
+                        saved; no SMS is sent.</span>
+                </div>
+            </form>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TAB 2: Track Existing Complaints & View Status -->
+        <!-- ============================================== -->
+        <div class="dash-panel" id="panel-track">
+            <div class="panel-header">
+                <div>
+                    <h3>🔍 Track Complaints & Live Status</h3>
+                    <p>Progress tracking, assigned team details, and repair updates</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="renderComplaints()">
+                    🔄 Refresh Status
+                </button>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="filter-bar">
+                <input type="text" id="complaint-search-box" class="search-input"
+                    placeholder="Search by Ticket ID (e.g. PW-2026-), locality, or issue..."
+                    oninput="filterComplaints()">
+                <select id="complaint-status-filter" class="filter-select" onchange="filterComplaints()">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Submitted">Status: Submitted</option>
+                    <option value="In Progress">Status: In Progress</option>
+                    <option value="Resolved">Status: Resolved</option>
+                </select>
+            </div>
+
+            <div id="complaints-list-container">
+                <!-- Populated via renderComplaints() -->
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TAB 3: Electricity Bill Management             -->
+        <!-- ============================================== -->
+        <div class="dash-panel" id="panel-bills">
+            <div class="panel-header">
+                <div>
+                    <h3>💳 Electricity Bill Management</h3>
+                    <p>Review bill records, consumption, due dates, and payment status</p>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-sm" onclick="openSampleBillModal('current')">
+                        📄 View Bill Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Current Monthly Bill Card -->
+            <div class="bill-overview-card">
+                <div class="bill-card-header">
+                    <div>
+                        <h4 style="font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:10px;">
+                            <span>⚡ Monthly Electricity Bill &ndash; <span id="bill-month-title">No bill available</span></span>
+                            <span id="bill-status-badge" class="badge"
+                                style="background:#fef3c7;color:#b45309;font-size:12.5px;">PENDING</span>
+                        </h4>
+                        <p style="color:#dbeafe;font-size:13.5px;">
+                            Bill Number: <strong id="bill-number-display">Not recorded</strong> &bull; Period:
+                            <strong id="bill-period-display">Not recorded</strong>
+                        </p>
+                    </div>
+                    <div style="text-align:right;">
+                        <span style="font-size:12px;color:#cbd5e1;display:block;">Consumer ID</span>
+                        <strong id="bill-consumer-id-display" style="font-size:15px;color:white;">Not recorded</strong>
+                    </div>
+                </div>
+
+                <div class="bill-metrics-grid">
+                    <div class="bill-metric-box">
+                        <span
+                            style="font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Units
+                            Consumed</span>
+                        <div style="display:flex;align-items:baseline;gap:6px;margin:8px 0 4px 0;">
+                            <span id="bill-units-display"
+                                style="font-size:32px;font-weight:800;color:#102b55;">—</span>
+                            <span style="font-size:14px;color:#475569;font-weight:600;">kWh (Units)</span>
+                        </div>
+                        <div style="font-size:12px;color:#64748b;line-height:1.4;">
+                            Consumption as recorded in PowerWatch
+                        </div>
+                    </div>
+
+                    <div class="bill-metric-box" style="border-left:3px solid #1765c1;">
+                        <span
+                            style="font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Total
+                            Net Bill Amount</span>
+                        <div style="margin:8px 0 4px 0;">
+                            <span id="bill-amount-display"
+                                style="font-size:32px;font-weight:800;color:#102b55;">—</span>
+                        </div>
+                        <div style="font-size:12px;color:#64748b;line-height:1.4;">
+                            Amount recorded in PowerWatch
+                        </div>
+                    </div>
+
+                    <div class="bill-metric-box" style="border-left:3px solid #d97706;">
+                        <span
+                            style="font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Payment
+                            Due Date</span>
+                        <div style="margin:8px 0 4px 0;">
+                            <span id="bill-due-display" style="font-size:24px;font-weight:700;color:#102b55;">Not recorded</span>
+                        </div>
+                        <div id="bill-due-note" style="font-size:12px;color:#b45309;font-weight:600;">
+                            Payment status unavailable
+                        </div>
+                    </div>
+
+                    <div class="bill-metric-box"
+                        style="background:#f0f7ff;border-color:#bfdbfe;justify-content:center;text-align:center;">
+                        <div id="bill-payment-action-box">
+                            <!-- Populated dynamically via renderBills() -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bill-slab-breakdown">
+                    <h4
+                        style="font-size:15px;color:#102b55;margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+                        <span>📊 Bill Amount Details</span>
+                    </h4>
+                    <div class="table-responsive">
+                        <table class="data-table" style="font-size:13.5px;">
+                            <thead>
+                                <tr>
+                                    <th>Item Description</th>
+                                    <th>Consumption / Rate Applied</th>
+                                    <th>Calculation Basis</th>
+                                    <th style="text-align:right;">Amount (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bill-charges-body">
+                                <tr>
+                                    <td colspan="4" style="text-align:center;color:#64748b;">Bill detail records are not available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bill-actions-bar">
+                    <div style="display:flex;gap:10px;">
+                        <button class="btn btn-outline btn-sm" onclick="openSampleBillModal('current')">
+                            📄 View Full Bill Invoice
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Previous Bill History -->
+            <div style="margin-top:35px;">
+                <div class="panel-header" style="margin-bottom:16px;">
+                    <div>
+                        <h4 style="font-size:19px;color:#102b55;display:flex;align-items:center;gap:8px;">
+                            <span>📋 Previous Electricity Bill History</span>
+                        </h4>
+                        <p style="font-size:13.5px;color:#64748b;">Available billing history records</p>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="text" id="bill-history-search" class="search-input"
+                        placeholder="Search bill history by month, bill number, or payment mode..."
+                        oninput="filterBillHistory()">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table" id="bill-history-table">
+                        <thead>
+                            <tr>
+                                <th>Billing Month</th>
+                                <th>Bill Number</th>
+                                <th>Units (kWh)</th>
+                                <th>Amount (₹)</th>
+                                <th>Due Date</th>
+                                <th>Payment Date & Mode</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bill-history-body">
+                            <!-- Populated via renderBillHistory() -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- TAB 4: 1. MAINTENANCE MANAGEMENT MODULE                 -->
+        <!-- ======================================================= -->
+        <div class="dash-panel" id="panel-maintenance">
+            <div class="panel-header">
+                <div>
+                    <h3>🛠️ Electrical Maintenance Management</h3>
+                    <p>Report damaged wires, transformers, meters, or streetlights with supporting photos and track
+                        repairs</p>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <button class="btn btn-outline btn-sm" id="btn-maint-tab-form"
+                        style="background:#102b55;color:white;" onclick="switchMaintenanceSubTab('form')">
+                        ➕ Report Maintenance Issue
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="btn-maint-tab-list"
+                        onclick="switchMaintenanceSubTab('list')">
+                        📋 Track Requests (<span id="maint-list-count">4</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW A: Report Maintenance Form -->
+            <div id="maint-subview-form">
+                <div
+                    style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:25px;margin-bottom:25px;">
+                    <h4 style="font-size:18px;color:#102b55;margin-bottom:6px;">Lodge New Maintenance Request</h4>
+                    <p style="font-size:13.5px;color:#64748b;margin-bottom:20px;">
+                        Report physical electrical hazard or infrastructure faults to the Munnekollal Maintenance
+                        Sub-Station.
+                    </p>
+
+                    <form id="maintenance-request-form" onsubmit="handleMaintenanceSubmit(event)">
+                        <div class="report-grid">
+                            <!-- Select Issue Category -->
+                            <div>
+                                <label class="form-label" for="maint-category">Issue Category *</label>
+                                <select id="maint-category" class="form-select" required
+                                    onchange="handleCategoryChange()">
+                                    <option value="Damaged wires">⚡ Damaged wires (Frayed cable, hanging wire, sparking)
+                                    </option>
+                                    <option value="Transformer problem">🔌 Transformer problem (Oil leak, burning smell,
+                                        buzzing)</option>
+                                    <option value="Streetlight problem">💡 Streetlight problem (Light out, pole damage,
+                                        blinking)</option>
+                                    <option value="Meter problem">⏱️ Meter problem (Display fault, burnt box, seal
+                                        issue)</option>
+                                    <option value="Other">⚠️ Other (Distribution box, jumper fault, earthing)</option>
+                                </select>
+                            </div>
+
+                            <!-- Location -->
+                            <div>
+                                <label class="form-label" for="maint-location">Specific Location / Street & Landmark
+                                    *</label>
+                                <input type="text" id="maint-location" class="form-input"
+                                    placeholder="e.g. Opposite Sai Residency, 4th Cross Pole #MKL-44, Munnekollal"
+                                    required>
+                            </div>
+
+                            <!-- Urgency -->
+                            <div>
+                                <label class="form-label" for="maint-urgency">Urgency / Safety Hazard Level</label>
+                                <select id="maint-urgency" class="form-select">
+                                    <option value="Standard">🟡 Standard Maintenance (Routine Inspection)</option>
+                                    <option value="High Priority">🟠 High Priority (Affecting Multiple Residents)
+                                    </option>
+                                    <option value="Critical Hazard">🔴 Critical Hazard (Exposed live wire / Sparking /
+                                        Smoke)</option>
+                                </select>
+                            </div>
+
+                            <!-- Submitter Phone -->
+                            <div>
+                                <label class="form-label" for="maint-contact">Reporter Mobile Number</label>
+                                <input type="tel" id="maint-contact" class="form-input" readonly
+                                    style="background:#f1f5f9;cursor:not-allowed;">
+                            </div>
+
+                            <!-- Issue Description -->
+                            <div class="full-width">
+                                <label class="form-label" for="maint-description">Issue Description & Observations
+                                    *</label>
+                                <textarea id="maint-description" class="form-textarea" rows="3" required
+                                    placeholder="Please describe the maintenance problem in detail (e.g. overhead wire sagging below 8 feet, touching branches; or transformer making loud crackling sound)..."></textarea>
+                            </div>
+
+                            <!-- Upload a Supporting Photo -->
+                            <div class="full-width">
+                                <label class="form-label">Upload Supporting Photo (Photo of Damaged Wire, Transformer,
+                                    Meter, or Light)</label>
+
+                                <input type="file" id="maint-photo-input" accept="image/*" style="display:none;"
+                                    onchange="handleMaintenancePhotoUpload(event)">
+
+                                <div class="maint-upload-dropzone" role="button" tabindex="0"
+                                    aria-label="Upload a maintenance photo" aria-controls="maint-photo-input"
+                                    onclick="document.getElementById('maint-photo-input').click()"
+                                    onkeydown="handlePhotoDropzoneKeydown(event, 'maint-photo-input')"
+                                    ondragenter="handlePhotoDragOver(event)" ondragover="handlePhotoDragOver(event)"
+                                    ondragleave="handlePhotoDragLeave(event)"
+                                    ondrop="handlePhotoDrop(event, handleMaintenancePhotoUpload)">
+                                    <div style="font-size:32px;margin-bottom:8px;">📷</div>
+                                    <div style="font-weight:700;color:#102b55;font-size:15px;margin-bottom:4px;">
+                                        Click or Drag to Upload Supporting Photo
+                                    </div>
+                                    <div style="font-size:12.5px;color:#64748b;">
+                                        Supports JPG, PNG, WebP up to 5MB. Photos help maintenance crews bring the right
+                                        equipment.
+                                    </div>
+                                </div>
+
+                                <!-- Live Photo Preview Box -->
+                                <div id="maint-preview-box" class="maint-preview-container">
+                                    <img id="maint-preview-img" class="maint-preview-img"
+                                        alt="Uploaded Photo Preview">
+                                    <div style="flex:1;">
+                                        <div style="font-size:13.5px;font-weight:700;color:#102b55;"
+                                            id="maint-preview-filename">photo.jpg</div>
+                                        <div style="font-size:12px;color:#15803d;" id="maint-preview-status">✓ Photo
+                                            attached ready for upload</div>
+                                    </div>
+                                    <button type="button" class="btn btn-outline btn-sm"
+                                        style="color:#ef4444;border-color:#fca5a5;" onclick="removeMaintenancePhoto()">
+                                        Remove Photo
+                                    </button>
+                                </div>
+
+                                <!-- Quick Presets for Demo Testing Convenience -->
+                                <div
+                                    style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:#64748b;margin-top:6px;">
+                                    <span>Quick Photos:</span>
+                                    <button type="button" class="btn-demo" style="margin:0;padding:4px 9px;"
+                                        onclick="usePresetPhoto('wires')">⚡ Damaged Wire Sample</button>
+                                    <button type="button" class="btn-demo" style="margin:0;padding:4px 9px;"
+                                        onclick="usePresetPhoto('transformer')">🔌 Transformer Sample</button>
+                                    <button type="button" class="btn-demo" style="margin:0;padding:4px 9px;"
+                                        onclick="usePresetPhoto('streetlight')">💡 Streetlight Sample</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                            <button type="submit" class="btn" style="padding:14px 28px;font-size:15.5px;">
+                                🛠️ Submit Maintenance Request
+                            </button>
+                            <button type="reset" class="btn btn-outline" style="padding:12px 20px;"
+                                onclick="removeMaintenancePhoto()">
+                                Clear Form
+                            </button>
+                            <span style="font-size:13px;color:#64748b;">
+                                A unique tracking ID e.g. <strong>MNT-2026-XXXX</strong> will be assigned immediately.
+                            </span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW B: Track Maintenance Request Status & Display Previous Requests -->
+            <div id="maint-subview-list">
+                <div class="filter-bar">
+                    <input type="text" id="maint-search-box" class="search-input"
+                        placeholder="Search by Request ID (MNT-2026-), category, street, or description..."
+                        oninput="filterMaintenance()">
+                    <select id="maint-status-filter" class="filter-select" onchange="filterMaintenance()">
+                        <option value="ALL">All Statuses</option>
+                        <option value="Submitted">Status: Submitted</option>
+                        <option value="In Progress">Status: In Progress</option>
+                        <option value="Resolved">Status: Resolved</option>
+                    </select>
+                    <select id="maint-cat-filter" class="filter-select" onchange="filterMaintenance()">
+                        <option value="ALL">All Categories</option>
+                        <option value="Damaged wires">Damaged wires</option>
+                        <option value="Transformer problem">Transformer problem</option>
+                        <option value="Streetlight problem">Streetlight problem</option>
+                        <option value="Meter problem">Meter problem</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div id="maintenance-cards-container">
+                    <!-- Populated dynamically via renderMaintenance() -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TAB 5: Outage History                          -->
+        <!-- ============================================== -->
+        <div class="dash-panel" id="panel-history">
+            <div class="panel-header">
+                <div>
+                    <h3>📋 Community & Personal Outage History</h3>
+                    <p>Archive of resolved power outages and repair logs in Munnekollal area</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="printOutageReport()">
+                    🖨️ Export / Print Summary
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="history-search-box" class="search-input"
+                    placeholder="Search history by date, cause, or street..." oninput="filterHistoryTable()">
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table" id="outage-history-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Date & Time</th>
+                            <th>Outage Category</th>
+                            <th>Location / Feeder</th>
+                            <th>Duration</th>
+                            <th>Root Cause & Resolution</th>
+                            <th>Status</th>
+                            <th>Resident Rating & Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="outage-history-body">
+                        <!-- Populated via renderHistory() -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TAB 6: Notifications                           -->
+        <!-- ============================================== -->
+        <div class="dash-panel" id="panel-notifications">
+            <div class="panel-header">
+                <div>
+                    <h3>🔔 Notifications & Announcements</h3>
+                    <p>Stay updated with scheduled power cuts, grid maintenance, and repair updates</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="markAllNotifsRead()">
+                    ✓ Mark All as Read
+                </button>
+            </div>
+
+            <div class="notif-list" id="notifications-list-container">
+                <!-- Populated via renderNotifications() -->
+            </div>
+        </div>
+
+        <div class="dash-panel" id="panel-support">
+            <div class="panel-header">
+                <div>
+                    <h3>🛟 My Support Requests</h3>
+                    <p>Review your submitted questions and complaints and check their latest status.</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="goToSupportForm()">
+                    + New Support Request
+                </button>
+            </div>
+            <div class="support-request-list" id="resident-support-requests">
+                <!-- Populated dynamically via renderResidentSupportRequests() -->
+            </div>
+        </div>
+
+    </section>
+
+    <section id="power-saving-section" class="power-saving-page" aria-labelledby="power-saving-heading">
+        <!-- ============================================== -->
+        <!-- Power Saving & Energy Efficiency              -->
+        <!-- ============================================== -->
+        <div class="dash-panel" id="panel-powersaving">
+            <div class="panel-header">
+                <div>
+                    <h3 id="power-saving-heading">💡 Power Saving & Energy Efficiency</h3>
+                    <p>Simple daily actions, practical household tips, and tools to reduce electricity use and bills</p>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-outline btn-sm" onclick="goToPortalAction('bills')">
+                        💳 View Current Bill (<span id="power-saving-bill-amount">—</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1. Monthly Electricity Usage Summary -->
+            <div class="power-summary-container">
+                <div class="power-summary-grid">
+                    <div class="power-stat-box">
+                        <div class="pstat-label">CURRENT MONTH (NOV 2026)</div>
+                        <div class="pstat-val" style="color:#102b55;">225 <span class="pstat-unit">kWh</span></div>
+                        <div class="pstat-desc" style="color:#15803d;font-weight:600;">▼ 15 kWh (-6.25%) vs last month
+                        </div>
+                    </div>
+                    <div class="power-stat-box">
+                        <div class="pstat-label">OCTOBER CONSUMPTION</div>
+                        <div class="pstat-val" style="color:#475569;">240 <span class="pstat-unit">kWh</span></div>
+                        <div class="pstat-desc">Billed at ₹1,690.00</div>
+                    </div>
+                    <div class="power-stat-box">
+                        <div class="pstat-label">DAILY AVERAGE USAGE</div>
+                        <div class="pstat-val" style="color:#1765c1;">7.5 <span class="pstat-unit">kWh/day</span></div>
+                        <div class="pstat-desc">Peak load: 06:00 PM – 10:00 PM</div>
+                    </div>
+                    <div class="power-stat-box" style="border-left:4px solid #15803d;">
+                        <div class="pstat-label">TARGET CONSERVATION GOAL</div>
+                        <div class="pstat-val" style="color:#15803d;">200 <span class="pstat-unit">kWh</span></div>
+                        <div class="pstat-desc" style="color:#15803d;font-weight:700;">Potential Savings: ₹176 / month
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goal Progress Bar -->
+                <div class="power-goal-tracker">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13.5px;">
+                        <span><strong>Monthly Target Progress:</strong> 225 kWh consumed (Target: 200 kWh)</span>
+                        <span class="badge" style="background:#dcfce7;color:#15803d;font-weight:700;">Efficiency Grade:
+                            A-</span>
+                    </div>
+                    <div class="power-progress-bar-bg">
+                        <div class="power-progress-bar-fill" style="width: 88%;"></div>
+                    </div>
+                    <div
+                        style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:#64748b;">
+                        <span>0 kWh (Base)</span>
+                        <span>150 kWh (Moderate)</span>
+                        <span><strong>200 kWh (Goal)</strong></span>
+                        <span>250 kWh (High)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Practical Ways & Daily Energy Habits Checklist -->
+            <div class="power-habits-section">
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+                    <div>
+                        <h4 style="color:#102b55;font-size:17px;margin:0;">✅ Today's Energy-Saving Checklist</h4>
+                        <p style="color:#64748b;font-size:13px;margin:2px 0 0 0;">
+                            <span id="daily-checklist-date"></span> · Your checks are saved for today on this device.
+                        </p>
+                    </div>
+                    <div class="daily-checklist-actions">
+                        <span class="habit-savings-pill">
+                            Completed: <strong id="daily-checklist-progress">0 / 0</strong>
+                        </span>
+                        <button class="btn btn-outline btn-sm" onclick="clearDailyPowerChecklist()">Clear today's checks</button>
+                    </div>
+                </div>
+
+                <p class="daily-checklist-savings">
+                    Estimated monthly savings from these habits: <strong id="habit-total-savings">₹0</strong>
+                </p>
+                <div class="habits-checklist-grid" id="power-habits-list">
+                    <!-- Populated dynamically via renderPowerSaving() -->
+                </div>
+            </div>
+
+            <div class="energy-awareness-section">
+                <div class="energy-awareness-heading">
+                    <span class="energy-awareness-icon">🌱</span>
+                    <div>
+                        <h4>Energy Awareness: Use Power Only When You Need It</h4>
+                        <p>Small everyday choices reduce wasted electricity without compromising comfort or safety.</p>
+                    </div>
+                </div>
+                <div class="energy-awareness-grid">
+                    <article class="energy-awareness-card">
+                        <h5>Switch off empty rooms</h5>
+                        <p>Turn off lights, fans, and air conditioning when leaving a room. Make a quick room-by-room check before going out.</p>
+                    </article>
+                    <article class="energy-awareness-card">
+                        <h5>Stop standby drain</h5>
+                        <p>Turn off power strips and wall switches for televisions, chargers, and other devices when they are not in use.</p>
+                    </article>
+                    <article class="energy-awareness-card">
+                        <h5>Choose daylight and airflow</h5>
+                        <p>Open curtains during the day and use natural ventilation when comfortable before switching on lights or cooling.</p>
+                    </article>
+                    <article class="energy-awareness-card">
+                        <h5>Use appliances thoughtfully</h5>
+                        <p>Run full washing-machine loads, keep refrigerator doors closed, and use timers for high-energy appliances.</p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- 3. Categorized Energy Saving Tips -->
+            <div class="power-tips-section">
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+                    <div>
+                        <h4 style="color:#102b55;font-size:17px;margin:0;">💡 Practical Ways to Reduce Electricity
+                            Consumption</h4>
+                        <p style="color:#64748b;font-size:13px;margin:2px 0 0 0;">Expert energy conservation guidelines
+                            for Bengaluru domestic households</p>
+                    </div>
+                    <div class="tips-filter-bar">
+                        <button class="tip-filter-btn active" onclick="filterPowerTips('ALL', this)">All Tips</button>
+                        <button class="tip-filter-btn" onclick="filterPowerTips('AC & Cooling', this)">❄️ AC &
+                            Cooling</button>
+                        <button class="tip-filter-btn" onclick="filterPowerTips('Water Heating', this)">🚿
+                            Geyser</button>
+                        <button class="tip-filter-btn" onclick="filterPowerTips('Fans & Lighting', this)">🌀 Fans &
+                            Light</button>
+                        <button class="tip-filter-btn" onclick="filterPowerTips('Standby / Vampire Loads', this)">🔌
+                            Vampire Loads</button>
+                    </div>
+                </div>
+
+                <div class="tips-grid" id="power-tips-grid">
+                    <!-- Populated dynamically via renderPowerSaving() -->
+                </div>
+            </div>
+
+            <!-- 4. Interactive Electricity Savings Calculator -->
+            <div class="power-calculator-container">
+                <div class="calculator-header">
+                    <div style="font-size:32px;">🧮</div>
+                    <div>
+                        <h4 style="color:#102b55;font-size:18px;margin:0;">Interactive Appliance Savings Calculator</h4>
+                        <p style="color:#64748b;font-size:13.5px;margin:2px 0 0 0;">
+                            Calculate exact monthly units (kWh) and ₹ savings by adjusting appliance usage or upgrading
+                            to 5-star energy efficient models
+                        </p>
+                    </div>
+                </div>
+
+                <div class="calculator-body-grid">
+                    <div class="calculator-controls">
+                        <label class="form-label" for="calc-appliance-select">Select Appliance / Energy Action</label>
+                        <select id="calc-appliance-select" class="form-select" onchange="updateCalculatorPreset()">
+                            <option value="0">1.5 Ton Split AC (Setting 24°C instead of 18°C - saves 500W)</option>
+                            <option value="1">25L Storage Geyser (Restricting timer to 30 mins - saves 2,000W)</option>
+                            <option value="2">3 Ceiling Fans (Upgrading conventional 75W to 28W BLDC)</option>
+                            <option value="3">5 Living Room Lights (Replacing 60W Bulbs with 9W LEDs)</option>
+                            <option value="4">Entertainment & Charger Standby Kill (Eliminating phantom power)</option>
+                        </select>
+
+                        <div style="margin-top:16px;">
+                            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                                <label class="form-label" style="margin:0;">Daily Reduction / Operating Hours:</label>
+                                <strong id="calc-hours-display" style="color:#102b55;">4.0 hours / day</strong>
+                            </div>
+                            <input type="range" id="calc-hours-slider" min="0.5" max="14" step="0.5" value="4"
+                                class="slider-input" oninput="calculateSavings()">
+                            <div
+                                style="display:flex;justify-content:space-between;font-size:11.5px;color:#94a3b8;margin-top:4px;">
+                                <span>30 mins</span>
+                                <span>4 hrs</span>
+                                <span>8 hrs</span>
+                                <span>14 hrs</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:16px;">
+                            <label class="form-label" for="calc-tariff-rate">Tariff Rate (BESCOM LT-2(a)
+                                Domestic)</label>
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <input type="number" id="calc-tariff-rate" class="form-input" value="7.00" step="0.1"
+                                    style="max-width:140px;" oninput="calculateSavings()">
+                                <span style="font-size:13px;color:#64748b;">₹ per kWh (unit)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-result-card">
+                        <div class="calc-res-title">ESTIMATED BILL REDUCTION</div>
+                        <div class="calc-res-amount" id="calc-res-money">₹420.00</div>
+                        <div class="calc-res-sub">Saved per Month on your Electricity Bill</div>
+
+                        <div class="calc-breakdown-list">
+                            <div class="calc-breakdown-row">
+                                <span>Daily Energy Reduction:</span>
+                                <strong id="calc-res-daily">2.00 kWh / day</strong>
+                            </div>
+                            <div class="calc-breakdown-row">
+                                <span>Monthly Energy Reduction:</span>
+                                <strong id="calc-res-monthly">60.00 kWh / month</strong>
+                            </div>
+                            <div class="calc-breakdown-row">
+                                <span>Annual Projected Savings:</span>
+                                <strong id="calc-res-annual" style="color:#15803d;">₹5,040.00 / year</strong>
+                            </div>
+                            <div class="calc-breakdown-row">
+                                <span>Annual Carbon Avoided:</span>
+                                <strong id="calc-res-carbon" style="color:#0284c7;">~590 kg CO₂</strong>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-sm" style="width:100%;margin-top:14px;" onclick="applyCalculatedGoal()">
+                            🎯 Set As My Personal Target
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research-section" class="power-saving-page" aria-labelledby="research-heading">
+        <div class="dash-panel">
+            <div class="panel-header">
+                <div>
+                    <h3 id="research-heading">Research &amp; Survey</h3>
+                </div>
+            </div>
+
+            <div class="power-habits-section">
+                <h3>Research Papers</h3>
+                <div id="research-papers-container"></div>
+            </div>
+
+            <div class="power-habits-section">
+                <h3>Survey Summary</h3>
+                <div id="survey-summary-container"></div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- ============================================== -->
+    <!-- MODALS                                         -->
+    <!-- ============================================== -->
+
+    <!-- Modal for Sample Outage Map (Munnekollal & Marathahalli Area Overview) -->
+    <div class="modal-overlay" id="map-modal" onclick="closeModalOnOverlay(event, 'map-modal')">
+        <div class="modal-box" style="max-width:920px;padding:26px;">
+            <button class="modal-close" onclick="closeOutageMapModal()">&times;</button>
+            <div
+                style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:10px;">
+                <h3 style="color:#102b55;font-size:22px;margin:0;">🗺️ Outage Map (Munnekollal &amp; Marathahalli)
+                </h3>
+                <span class="badge" style="background:#e0f2fe;color:#0369a1;font-weight:700;">Substation: 66/11kV
+                    Munnekollal</span>
+            </div>
+            <p style="color:#64748b;font-size:13.5px;margin-bottom:14px;">
+                Interactive status overview of local feeders, active repair zones, and scheduled maintenance
+            </p>
+
+            <!-- Map Locality Filter Buttons -->
+            <div class="map-controls-row">
+                <div class="map-filter-buttons">
+                    <button class="map-filter-pill active" onclick="filterMapLocalities('ALL', this)">All Localities
+                        (7)</button>
+                    <button class="map-filter-pill" onclick="filterMapLocalities('Outage', this)">⚡ Active Outages
+                        (2)</button>
+                    <button class="map-filter-pill" onclick="filterMapLocalities('Maintenance', this)">🛠️ Scheduled
+                        Maint. (1)</button>
+                    <button class="map-filter-pill" onclick="filterMapLocalities('Normal', this)">✅ Operational /
+                        Restored (4)</button>
+                </div>
+                <div style="font-size:12.5px;color:#64748b;">Click pins or cards to inspect zone details</div>
+            </div>
+
+            <!-- SVG Visual Grid Map Schematic -->
+            <div class="svg-map-wrapper">
+                <svg viewBox="0 0 800 360" class="interactive-grid-svg" id="outage-svg-map">
+                    <!-- Background Grid -->
+                    <defs>
+                        <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="1" />
+                        </pattern>
+                        <radialGradient id="substation-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#1765c1" stop-opacity="0.3" />
+                            <stop offset="100%" stop-color="#102b55" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    <rect width="800" height="360" fill="#f8fafc" rx="10" />
+                    <rect width="800" height="360" fill="url(#grid-pattern)" rx="10" />
+
+                    <!-- Outer Ring Road Corridor -->
+                    <path d="M 500 20 Q 600 180 620 340" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"
+                        fill="none" stroke-dasharray="8 6" />
+                    <text x="630" y="200" fill="#94a3b8" font-size="11" font-weight="bold"
+                        transform="rotate(80, 630, 200)">OUTER RING ROAD</text>
+
+                    <!-- Varthur Main Road Corridor -->
+                    <path d="M 80 180 Q 400 170 760 210" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"
+                        fill="none" />
+                    <text x="240" y="165" fill="#94a3b8" font-size="11" font-weight="bold">VARTHUR MAIN ROAD</text>
+
+                    <!-- Feeder Lines from Central Substation (400, 180) -->
+                    <!-- Feeder 1 to Zone 1 (Munnekollal Main Rd: 260, 110) -->
+                    <line x1="400" y1="180" x2="260" y2="110" stroke="#15803d" stroke-width="3.5"
+                        stroke-dasharray="5 3" />
+                    <!-- Feeder 2 to Zone 2 (Green Garden: 370, 70) [Outage] -->
+                    <line x1="400" y1="180" x2="370" y2="70" stroke="#ef4444" stroke-width="4" stroke-dasharray="4 4"
+                        class="svg-line-pulse" />
+                    <!-- Feeder 3 to Zone 3 (Varthur Rd: 560, 230) [Maintenance] -->
+                    <line x1="400" y1="180" x2="560" y2="230" stroke="#d97706" stroke-width="3.5"
+                        stroke-dasharray="6 4" />
+                    <!-- Feeder 2 ext to Zone 4 (Shiva Temple: 180, 260) -->
+                    <line x1="400" y1="180" x2="180" y2="260" stroke="#15803d" stroke-width="3.5" />
+                    <!-- Feeder 4 to Zone 5 (Marathahalli Bridge: 620, 80) -->
+                    <line x1="400" y1="180" x2="620" y2="80" stroke="#15803d" stroke-width="3.5" />
+                    <!-- Feeder 6 to Zone 6 (AECS Layout: 690, 160) -->
+                    <line x1="400" y1="180" x2="690" y2="160" stroke="#15803d" stroke-width="3.5" />
+                    <!-- Feeder 5 to Zone 7 (Spice Garden: 440, 290) [Outage] -->
+                    <line x1="400" y1="180" x2="440" y2="290" stroke="#ef4444" stroke-width="4" stroke-dasharray="4 4"
+                        class="svg-line-pulse" />
+
+                    <!-- Central Substation Node -->
+                    <circle cx="400" cy="180" r="42" fill="url(#substation-glow)" />
+                    <circle cx="400" cy="180" r="24" fill="#102b55" stroke="#3b82f6" stroke-width="3"
+                        style="cursor:pointer;" />
+                    <text x="400" y="176" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">⚡
+                        66/11kV</text>
+                    <text x="400" y="192" text-anchor="middle" fill="#93c5fd" font-size="10">SUBSTATION</text>
+                    <text x="400" y="218" text-anchor="middle" fill="#1e3a8a" font-size="11"
+                        font-weight="bold">Munnekollal Hub</text>
+
+                    <!-- Zone Pins -->
+                    <!-- Zone 1: Munnekollal Main Rd (260, 110) Normal -->
+                    <g class="svg-zone-pin" onclick="selectMapZone('zone-1')" style="cursor:pointer;">
+                        <circle cx="260" cy="110" r="14" fill="#15803d" stroke="#ffffff" stroke-width="3" />
+                        <circle cx="260" cy="110" r="6" fill="#ffffff" />
+                        <text x="260" y="88" text-anchor="middle" font-size="11" font-weight="bold"
+                            fill="#0f172a">Munnekollal Main Rd</text>
+                        <text x="260" y="138" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">●
+                            232V Normal</text>
+                    </g>
+
+                    <!-- Zone 2: Green Garden (370, 70) Outage -->
+                    <g class="svg-zone-pin" onclick="selectMapZone('zone-2')" style="cursor:pointer;">
+                        <circle cx="370" cy="70" r="18" fill="#ef4444" opacity="0.3" class="svg-pulse-glow" />
+                        <circle cx="370" cy="70" r="14" fill="#ef4444" stroke="#ffffff" stroke-width="3" />
+                        <text x="370" y="74" text-anchor="middle" fill="#ffffff" font-size="11"
+                            font-weight="bold">⚡</text>
+                        <text x="370" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Green
+                            Garden (42 Homes)</text>
+                        <text x="370" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">⚠️
+                            Active Outage</text>
+                    </g>
+
+                    <!-- Zone 3: Varthur Rd (560, 230) Maintenance -->
+                    <g class="svg-zone-pin" onclick="selectMapZone('zone-3')" style="cursor:pointer;">
+                        <circle cx="560" cy="230" r="14" fill="#d97706" stroke="#ffffff" stroke-width="3" />
+                        <text x="560" y="234" text-anchor="middle" fill="#ffffff" font-size="10"
+                            font-weight="bold">🛠️</text>
+                        <text x="560" y="258" text-anchor="middle" font-size="11" font-weight="bold"
+                            fill="#78350f">Varthur Rd Junction</text>
+                        <text x="560" y="272" text-anchor="middle" font-size="10" font-weight="600"
+                            fill="#b45309">Scheduled Maintenance</text>
+                    </g>
+
+                    <!-- Zone 4: Shiva Temple Ext (180, 260) Restored -->
+                    <g class="svg-zone-pin" onclick="selectMapZone('zone-4')" style="cursor:pointer;">
+                        <circle cx="180" cy="260" r="14" fill="#0284c7" stroke="#ffffff" stroke-width="3" />
+                        <circle cx="180" cy="260" r="6" fill="#ffffff" />
+                        <text x="180" y="284" text-anchor="middle" font-size="11" font-weight="bold"
+                            fill="#0369a1">Shiva Temple Ext</text>
+                        <text x="180" y="298" text-anchor="middle" font-size="10" font-weight="600" fill="#0284c7">✓
+                            Power Restored</text>
+                    </g>
+
+                    <!-- Zone 5: Marathahalli Bridge (620, 80) Normal -->
+                    <g class="svg-zone-pin" onclick="selectMapZone('zone-5')" style="cursor:pointer;">
+                        <circle cx="620" cy="80" r="14" fill="#15803d" stroke="#ffffff" stroke-width="3" />
+                        <circle cx="620" cy="80" r="6" fill="#ffffff" />
+                        <text x="620" y="60" text-anchor="middle" font-size="11" font-weight="bold"
+                            fill="#0f172a">Marathahalli Bridge</text>
+                        <text x="620" y="106" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">●
+                            234V Normal</text>
+                    </g>
+
+                    <!-- Zone 6: AECS Layout (690, 160) Normal -->
+                    <g class="svg-zone-pin" onclick="selectMapZone('zone-6')" style="cursor:pointer;">
+                        <circle cx="690" cy="160" r="14" fill="#15803d" stroke="#ffffff" stroke-width="3" />
+                        <circle cx="690" cy="160" r="6" fill="#ffffff" />
+                        <text x="690" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">AECS
+                            Layout</text>
+                        <text x="690" y="188" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">●
+                            230V Normal</text>
+                    </g>
+
+                    <!-- Zone 7: Spice Garden (440, 290) Outage -->
+                    <g class="svg-zone-pin" onclick="selectMapZone('zone-7')" style="cursor:pointer;">
+                        <circle cx="440" cy="290" r="18" fill="#ef4444" opacity="0.3" class="svg-pulse-glow" />
+                        <circle cx="440" cy="290" r="14" fill="#ef4444" stroke="#ffffff" stroke-width="3" />
+                        <text x="440" y="294" text-anchor="middle" fill="#ffffff" font-size="11"
+                            font-weight="bold">⚡</text>
+                        <text x="440" y="322" text-anchor="middle" font-size="11" font-weight="bold"
+                            fill="#991b1b">Spice Garden (28 Homes)</text>
+                        <text x="440" y="336" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">⚠️
+                            Phase Fluctuation</text>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Dynamic Zone Cards Grid -->
+            <h4 style="font-size:15px;color:#102b55;margin:16px 0 10px 0;">Locality Feeder &amp; Supply Status:</h4>
+            <div class="map-zones-grid" id="map-zones-cards-container">
+                <!-- Populated via renderLiveOutageMap() -->
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+                <button class="btn btn-outline" onclick="closeOutageMapModal()">Close Map</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Resident Feedback (Rating Resolved Outage Grievances) -->
+    <div class="modal-overlay" id="resident-feedback-modal"
+        onclick="closeModalOnOverlay(event, 'resident-feedback-modal')">
+        <div class="modal-box" style="max-width:540px;">
+            <button class="modal-close" onclick="closeFeedbackModal()">&times;</button>
+            <div style="text-align:center;margin-bottom:12px;">
+                <div style="font-size:36px;margin-bottom:4px;">⭐</div>
+                <h3 style="color:#102b55;font-size:22px;margin:0;">Rate Resolution Service</h3>
+                <p style="color:#64748b;font-size:13.5px;margin-top:4px;">
+                    How was your power restoration experience for Ticket <strong id="feedback-complaint-id"
+                        style="color:#102b55;"></strong>?
+                </p>
+            </div>
+
+            <form id="resident-feedback-form" onsubmit="handleFeedbackSubmit(event)">
+                <input type="hidden" id="feedback-target-ticket" value="">
+
+                <!-- Star Rating Selector -->
+                <div style="text-align:center;margin-bottom:18px;">
+                    <label class="form-label" style="margin-bottom:8px;">Your Star Rating (1 to 5 Stars) *</label>
+                    <div class="star-rating-box" id="star-rating-stars">
+                        <button type="button" class="star-btn" data-star="1" onclick="setFeedbackRating(1)"
+                            onmouseover="hoverFeedbackRating(1)" onmouseout="resetFeedbackRatingHover()">★</button>
+                        <button type="button" class="star-btn" data-star="2" onclick="setFeedbackRating(2)"
+                            onmouseover="hoverFeedbackRating(2)" onmouseout="resetFeedbackRatingHover()">★</button>
+                        <button type="button" class="star-btn" data-star="3" onclick="setFeedbackRating(3)"
+                            onmouseover="hoverFeedbackRating(3)" onmouseout="resetFeedbackRatingHover()">★</button>
+                        <button type="button" class="star-btn" data-star="4" onclick="setFeedbackRating(4)"
+                            onmouseover="hoverFeedbackRating(4)" onmouseout="resetFeedbackRatingHover()">★</button>
+                        <button type="button" class="star-btn active" data-star="5" onclick="setFeedbackRating(5)"
+                            onmouseover="hoverFeedbackRating(5)" onmouseout="resetFeedbackRatingHover()">★</button>
+                    </div>
+                    <div id="star-rating-text" style="font-size:13.5px;font-weight:700;color:#f59e0b;margin-top:6px;">5
+                        Stars - Excellent Service!</div>
+                </div>
+
+                <!-- Feedback Category Selector -->
+                <div style="margin-bottom:16px;">
+                    <label class="form-label">What went best? (Select Category)</label>
+                    <div class="feedback-cat-group">
+                        <label class="feedback-cat-label">
+                            <input type="radio" name="feedback-category-choice" value="Speedy Resolution" checked>
+                            <span>⚡ Speedy Resolution</span>
+                        </label>
+                        <label class="feedback-cat-label">
+                            <input type="radio" name="feedback-category-choice" value="Polite & Professional Lineman">
+                            <span>👨‍🔧 Courteous Lineman</span>
+                        </label>
+                        <label class="feedback-cat-label">
+                            <input type="radio" name="feedback-category-choice" value="Clear Communication">
+                            <span>📢 Clear Updates</span>
+                        </label>
+                        <label class="feedback-cat-label">
+                            <input type="radio" name="feedback-category-choice" value="Safe Workmanship">
+                            <span>🛡️ Safe Workmanship</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Comments & Suggestions -->
+                <div style="margin-bottom:20px;">
+                    <label class="form-label" for="feedback-comments">Resident Review &amp; Comments *</label>
+                    <textarea id="feedback-comments" class="form-textarea" rows="3" required
+                        placeholder="e.g. Lineman arrived promptly and resolved the fuse safely. Great support!"></textarea>
+                </div>
+
+                <div style="display:flex;gap:10px;">
+                    <button type="submit" class="btn" style="flex:1;padding:12px;">
+                        ⭐ Submit Resident Feedback
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="closeFeedbackModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Detailed Complaint Timeline -->
+    <div class="modal-overlay" id="complaint-detail-modal"
+        onclick="closeModalOnOverlay(event, 'complaint-detail-modal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeDetailModal()">&times;</button>
+            <div id="complaint-modal-content">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sample Bill Details Modal -->
+    <div class="modal-overlay" id="sample-bill-modal" onclick="closeModalOnOverlay(event, 'sample-bill-modal')">
+        <div class="modal-box" style="max-width:760px;padding:30px;">
+            <button class="modal-close" onclick="closeSampleBillModal()">&times;</button>
+            <div id="sample-bill-content">
+                <!-- Dynamically populated via openSampleBillModal() -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Payment Modal -->
+    <div class="modal-overlay" id="payment-modal" onclick="closeModalOnOverlay(event, 'payment-modal')">
+        <div class="modal-box" style="max-width:500px;">
+            <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            <h3 style="color:#102b55;font-size:22px;margin-bottom:4px;">💳 Payment Simulation</h3>
+            <p style="color:#64748b;font-size:14px;margin-bottom:16px;">No payment provider is connected. No payment will be processed.</p>
+
+            <div
+                style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:20px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;">
+                    <span style="color:#64748b;">Billing Cycle:</span>
+                    <strong style="color:#102b55;" id="modal-pay-billing-cycle">Not recorded</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;">
+                    <span style="color:#64748b;">Units Consumed:</span>
+                    <strong style="color:#102b55;" id="modal-pay-units">Not recorded</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;">
+                    <span style="color:#64748b;">Bill Number:</span>
+                    <strong style="color:#102b55;" id="modal-pay-bill-no">Not recorded</strong>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;font-size:16px;border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:6px;">
+                    <span style="font-weight:700;color:#102b55;">Total Amount Payable:</span>
+                    <strong style="color:#102b55;font-size:22px;" id="modal-pay-amount">₹0.00</strong>
+                </div>
+            </div>
+
+            <label class="form-label" style="margin-bottom:10px;">Select a simulated payment mode:</label>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px;">
+                <label class="payment-method-card">
+                    <input type="radio" name="demo-pay-mode" value="UPI (Google Pay / PhonePe)" checked>
+                    <div>
+                        <strong>⚡ UPI (simulation)</strong>
+                        <div style="font-size:12px;color:#64748b;">Selection only; no provider is contacted.</div>
+                    </div>
+                </label>
+                <label class="payment-method-card">
+                    <input type="radio" name="demo-pay-mode" value="Net Banking (SBI / HDFC)">
+                    <div>
+                        <strong>🏦 Net Banking (simulation)</strong>
+                        <div style="font-size:12px;color:#64748b;">Selection only; no provider is contacted.</div>
+                    </div>
+                </label>
+                <label class="payment-method-card">
+                    <input type="radio" name="demo-pay-mode" value="Debit / Credit Card">
+                    <div>
+                        <strong>💳 Card (simulation)</strong>
+                        <div style="font-size:12px;color:#64748b;">Selection only; no provider is contacted.</div>
+                    </div>
+                </label>
+            </div>
+
+            <button class="portal-btn" style="width:100%;font-size:16px;padding:14px;"
+                onclick="processSimulatedPayment()">
+                Run Simulation
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal for Detailed Maintenance Request View (Includes Full Photo) -->
+    <div class="modal-overlay" id="maintenance-detail-modal"
+        onclick="closeModalOnOverlay(event, 'maintenance-detail-modal')">
+        <div class="modal-box" style="max-width:640px;">
+            <button class="modal-close" onclick="closeMaintenanceDetails()">&times;</button>
+            <div id="maintenance-modal-content">
+                <!-- Populated dynamically via openMaintenanceDetails() -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Instant Success Feedback Toast -->
+    <div id="toast-notification" class="toast">
+        <span id="toast-icon">⚡</span>
+        <span id="toast-message">Action completed successfully</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>PowerWatch</strong> | Community Power Support &amp; Grievance Redressal</p>
+        <p>Munnekollal, Bengaluru, Karnataka 560037</p>
+        <p style="font-size:12.5px;color:#94a3b8;margin-top:8px;">
+            Live BESCOM and payment integration is not available.
+            &bull; <a href="admin.html" id="footer-admin-link">Access Admin Portal</a>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js?v=20261211-recovery"></script>
+</body>
+
+</html>

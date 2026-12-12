@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerWatch | Admin Dashboard & Control Center</title>
+    <link rel="stylesheet" href="css/style.css?v=20261211-review">
+</head>
+
+<body>
+
+    <!-- Admin Navigation Header -->
+    <header>
+        <h2>
+            <a href="index.html">⚡ PowerWatch</a>
+            <span class="admin-badge">Admin Portal</span>
+        </h2>
+        <nav>
+            <a href="index.html">🏠 Resident Portal</a>
+            <a href="index.html#support-section">🛟 Resident Support</a>
+            <a href="admin.html" class="nav-btn">⚙️ Admin Dashboard</a>
+            <span id="admin-nav-badge" style="display:none;align-items:center;gap:10px;">
+                <span id="admin-nav-name" style="color:#dbeafe;font-size:13.5px;font-weight:600;">👨‍💼 Administrator</span>
+                <button onclick="adminLogout()" class="dash-btn-logout"
+                    style="padding:5px 12px;font-size:12.5px;">Logout</button>
+            </span>
+        </nav>
+    </header>
+
+    <main>
+    <!-- ADMIN LOGIN VIEW (IF NOT AUTHORIZED) -->
+    <div id="admin-login-view" style="padding:60px 20px;text-align:center;">
+        <div class="portal-container" style="max-width:440px;">
+            <div style="text-align:center;font-size:36px;margin-bottom:8px;">🔐</div>
+            <h3>Administrator Portal</h3>
+            <p class="subtitle">Sign in with an administrator account authorized for PowerWatch.</p>
+            <form id="admin-login-form">
+                <label class="form-label" for="admin-username">Administrator Email</label>
+                <input type="email" id="admin-username" class="form-input" placeholder="name@example.com" autocomplete="username" required>
+
+                <label class="form-label" for="admin-password">Password</label>
+                <input type="password" id="admin-password" class="form-input" placeholder="Enter your password"
+                    autocomplete="current-password" required>
+
+                <button type="submit" id="admin-login-submit-btn" class="portal-btn">
+                    Access Admin Dashboard
+                </button>
+            </form>
+
+            <p id="admin-login-msg" style="margin-top:14px;font-weight:600;font-size:13.5px;min-height:20px;"></p>
+
+            <div style="margin-top:18px;text-align:center;">
+                <a href="index.html" style="font-size:13.5px;color:#1765c1;text-decoration:none;">&larr; Return to
+                    Resident Homepage</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD VIEW (WHEN LOGGED IN) -->
+    <div id="admin-dashboard-view" style="display:none;max-width:1200px;margin:30px auto 60px auto;padding:0 20px;">
+
+        <!-- Admin Banner -->
+        <div class="dash-banner" style="background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);">
+            <div class="dash-banner-left">
+                <h2>Munnekollal Operations Control Center ⚡</h2>
+                <p>
+                    <span>📍 Munnekollal &bull; Ward 85</span>
+                    <span class="dash-tag">Operator</span>
+                    <span class="dash-tag" style="background:#15803d;">PowerWatch Admin</span>
+                </p>
+            </div>
+            <div class="dash-banner-right">
+                <button class="dash-btn-banner-link" onclick="switchAdminTab('broadcast')">
+                    📢 Create Notice
+                </button>
+                <button class="dash-btn-logout" onclick="adminLogout()">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+        <!-- 2. Admin Dashboard Primary Complaint KPIs -->
+        <div class="admin-kpi-grid">
+            <div class="admin-kpi-card" style="border-left:4px solid #102b55;">
+                <div>
+                    <div class="admin-kpi-label">TOTAL COMPLAINTS</div>
+                    <div class="admin-kpi-val" id="kpi-total-complaints">4</div>
+                    <div style="font-size:12px;color:#64748b;margin-top:4px;" id="kpi-total-sub">All registered power
+                        grievances</div>
+                </div>
+                <div class="admin-kpi-icon" style="background:#e0f2fe;color:#0369a1;">⚡</div>
+            </div>
+
+            <div class="admin-kpi-card" style="border-left:4px solid #2563eb;">
+                <div>
+                    <div class="admin-kpi-label">PENDING COMPLAINTS</div>
+                    <div class="admin-kpi-val" id="kpi-pending-complaints" style="color:#2563eb;">1</div>
+                    <div style="font-size:12px;color:#64748b;margin-top:4px;">Status: Submitted &bull; In Queue</div>
+                </div>
+                <div class="admin-kpi-icon" style="background:#eff6ff;color:#2563eb;">⏳</div>
+            </div>
+
+            <div class="admin-kpi-card" style="border-left:4px solid #d97706;">
+                <div>
+                    <div class="admin-kpi-label">IN-PROGRESS COMPLAINTS</div>
+                    <div class="admin-kpi-val" id="kpi-progress-complaints" style="color:#d97706;">1</div>
+                    <div style="font-size:12px;color:#64748b;margin-top:4px;">Linemen Dispatched / On Site</div>
+                </div>
+                <div class="admin-kpi-icon" style="background:#fef3c7;color:#b45309;">🔧</div>
+            </div>
+
+            <div class="admin-kpi-card" style="border-left:4px solid #15803d;">
+                <div>
+                    <div class="admin-kpi-label">RESOLVED COMPLAINTS</div>
+                    <div class="admin-kpi-val" id="kpi-resolved-complaints" style="color:#15803d;">2</div>
+                    <div style="font-size:12px;color:#64748b;margin-top:4px;">Power Restored &bull; Closed</div>
+                </div>
+                <div class="admin-kpi-icon" style="background:#dcfce7;color:#15803d;">✅</div>
+            </div>
+        </div>
+
+        <!-- Secondary Operational Metrics -->
+        <div
+            style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:14px;margin-bottom:25px;">
+            <div
+                style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+                <span style="font-size:24px;">🛠️</span>
+                <div>
+                    <span style="font-size:11.5px;color:#64748b;font-weight:700;text-transform:uppercase;">Maintenance
+                        Orders:</span>
+                    <strong id="kpi-maint-val" style="color:#102b55;font-size:16px;display:block;">4</strong>
+                    <span id="kpi-maint-sub" style="font-size:11.5px;color:#475569;">1 Pending &bull; 3 Resolved</span>
+                </div>
+            </div>
+            <div
+                style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+                <span style="font-size:24px;">👥</span>
+                <div>
+                    <span style="font-size:11.5px;color:#64748b;font-weight:700;text-transform:uppercase;">Registered
+                        Residents:</span>
+                    <strong id="kpi-residents-val" style="color:#102b55;font-size:16px;display:block;">4</strong>
+                    <span style="font-size:11.5px;color:#475569;">Ward 85 Munnekollal</span>
+                </div>
+            </div>
+            <div
+                style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+                <span style="font-size:24px;">💳</span>
+                <div>
+                    <span style="font-size:11.5px;color:#64748b;font-weight:700;text-transform:uppercase;">Bill
+                        Status Record:</span>
+                    <strong id="kpi-revenue-val" style="color:#102b55;font-size:16px;display:block;">₹0.00</strong>
+                    <span id="kpi-revenue-sub" style="font-size:11.5px;color:#475569;">Recorded bill amounts</span>
+                </div>
+            </div>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;"
+                onclick="switchAdminTab('feedback')">
+                <span style="font-size:24px;">⭐</span>
+                <div>
+                    <span style="font-size:11.5px;color:#64748b;font-weight:700;text-transform:uppercase;">Resident
+                        Feedback:</span>
+                    <strong id="kpi-feedback-val" style="color:#d97706;font-size:16px;display:block;">4.8 / 5.0
+                        ⭐</strong>
+                    <span id="kpi-feedback-sub" style="font-size:11.5px;color:#475569;">2 Reviews Logged</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Tab Navigation -->
+        <div class="dash-nav-bar">
+            <button class="dash-tab-btn active" id="admin-tab-btn-outages" onclick="switchAdminTab('outages')">
+                ⚡ Manage Outages
+            </button>
+            <button class="dash-tab-btn" id="admin-tab-btn-maintenance" onclick="switchAdminTab('maintenance')">
+                🛠️ Manage Maintenance
+            </button>
+            <button class="dash-tab-btn" id="admin-tab-btn-residents" onclick="switchAdminTab('residents')">
+                👥 Manage Residents
+            </button>
+            <button class="dash-tab-btn" id="admin-tab-btn-bills" onclick="switchAdminTab('bills')">
+                💳 Manage Bills
+            </button>
+            <button class="dash-tab-btn" id="admin-tab-btn-feedback" onclick="switchAdminTab('feedback')">
+                ⭐ Resident Feedback
+            </button>
+            <button class="dash-tab-btn" id="admin-tab-btn-support" onclick="switchAdminTab('support')">
+                🛟 Support Requests
+            </button>
+            <button class="dash-tab-btn" id="admin-tab-btn-broadcast" onclick="switchAdminTab('broadcast')">
+                📢 Broadcast Alert
+            </button>
+        </div>
+
+        <!-- PANEL 1: MANAGE OUTAGE COMPLAINTS -->
+        <div class="dash-panel active" id="admin-panel-outages">
+            <div class="panel-header">
+                <div>
+                    <h3>⚡ Outage Complaints Management</h3>
+                    <p>Review outage reports and update their repair status.</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="renderAdminDashboard()">
+                    🔄 Refresh Dashboard
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="admin-outage-search" class="search-input"
+                    placeholder="Search by Ticket ID, resident name, category, or location..."
+                    oninput="filterAdminOutages()">
+                <select id="admin-outage-status-filter" class="filter-select" onchange="filterAdminOutages()">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Resident Name</th>
+                            <th>Mobile Number</th>
+                            <th>Locality</th>
+                            <th>Category</th>
+                            <th>Photo</th>
+                            <th>Date Reported</th>
+                            <th>Status</th>
+                            <th>Lineman &amp; ETA</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-outages-body">
+                        <!-- Populated dynamically via renderAdminOutages() -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PANEL 2: MANAGE MAINTENANCE REQUESTS -->
+        <div class="dash-panel" id="admin-panel-maintenance">
+            <div class="panel-header">
+                <div>
+                    <h3>🛠️ Maintenance Requests Management</h3>
+                    <p>Track electrical infrastructure defects (wires, transformers, meters, streetlights), photos, and
+                        update resolution status</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="renderAdminMaintenance()">
+                    🔄 Refresh Maintenance
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="admin-maint-search" class="search-input"
+                    placeholder="Search by Request ID, category, location, or description..."
+                    oninput="filterAdminMaintenance()">
+                <select id="admin-maint-status-filter" class="filter-select" onchange="filterAdminMaintenance()">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+                <select id="admin-maint-cat-filter" class="filter-select" onchange="filterAdminMaintenance()">
+                    <option value="ALL">All Categories</option>
+                    <option value="Damaged wires">Damaged wires</option>
+                    <option value="Transformer problem">Transformer problem</option>
+                    <option value="Streetlight problem">Streetlight problem</option>
+                    <option value="Meter problem">Meter problem</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Photo</th>
+                            <th>Category</th>
+                            <th>Resident</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Assigned Crew &amp; Notes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-maint-body">
+                        <!-- Populated dynamically via renderAdminMaintenance() -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PANEL 3: MANAGE RESIDENTS -->
+        <div class="dash-panel" id="admin-panel-residents">
+            <div class="panel-header">
+                <div>
+                    <h3>👥 Registered Residents Directory</h3>
+                    <p>Manage consumer accounts, meter connections, and sanctioned connected loads in Ward 85</p>
+                </div>
+                <button class="btn btn-sm" onclick="openAddResidentModal()">
+                    ➕ Register New Resident
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Consumer ID</th>
+                            <th>Resident Name</th>
+                            <th>Contact Mobile</th>
+                            <th>Address / Landmark</th>
+                            <th>Meter Number</th>
+                            <th>Connected Load</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-residents-body">
+                        <!-- Populated dynamically via renderAdminResidents() -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PANEL 4: MANAGE ELECTRICITY BILLS -->
+        <div class="dash-panel" id="admin-panel-bills">
+            <div class="panel-header">
+                <div>
+                    <h3>💳 Electricity Bill Records</h3>
+                    <p>Review bill records and update payment status.
+                    </p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="renderAdminBills()">
+                    🔄 Refresh Bills
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="admin-bill-search" class="search-input"
+                    placeholder="Search by Bill Number, resident name, month, or payment status..."
+                    oninput="filterAdminBills()">
+                <select id="admin-bill-status-filter" class="filter-select" onchange="filterAdminBills()">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Billing Month</th>
+                            <th>Bill Number</th>
+                            <th>Consumer Name &amp; ID</th>
+                            <th>Units (kWh)</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Due Date</th>
+                            <th>Payment Status</th>
+                            <th>Payment Mode &amp; Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-bills-body">
+                        <!-- Populated dynamically via renderAdminBills() -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PANEL 5: BROADCAST NOTIFICATIONS -->
+        <div class="dash-panel" id="admin-panel-broadcast">
+            <div class="panel-header">
+                <div>
+                    <h3>📢 Broadcast Area Announcement</h3>
+                    <p>Create an announcement for the resident portal.</p>
+                </div>
+            </div>
+
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:24px;max-width:700px;">
+                <form id="admin-broadcast-form" onsubmit="handleBroadcastNotification(event)">
+                    <div style="margin-bottom:16px;">
+                        <label class="form-label" for="broadcast-type">Announcement Type</label>
+                        <select id="broadcast-type" class="form-select">
+                            <option value="📢">📢 Scheduled Maintenance Power Cut Notice</option>
+                            <option value="⚡">⚡ Feeder Line & Transformer Repair Alert</option>
+                            <option value="🌧️">🌧️ Weather Advisory & High Wind Caution</option>
+                            <option value="✅">✅ Grid Normalization & Restoration Confirmation</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom:16px;">
+                        <label class="form-label" for="broadcast-title">Announcement Headline *</label>
+                        <input type="text" id="broadcast-title" class="form-input"
+                            placeholder="e.g. Feeder maintenance notice" required>
+                    </div>
+
+                    <div style="margin-bottom:20px;">
+                        <label class="form-label" for="broadcast-message">Message Details *</label>
+                        <textarea id="broadcast-message" class="form-textarea" rows="4" required
+                            placeholder="Enter an announcement for the resident portal."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="padding:13px 26px;">
+                        🚀 Save Notice
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PANEL 6: RESIDENT FEEDBACK & RATINGS -->
+        <div class="dash-panel" id="admin-panel-feedback">
+            <div class="panel-header">
+                <div>
+                    <h3>⭐ Resident Feedback &amp; Service Ratings</h3>
+                    <p>Review resident satisfaction ratings, field lineman performance reviews, and post-restoration
+                        feedback</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="renderAdminFeedback()">
+                    🔄 Refresh Feedback
+                </button>
+            </div>
+
+            <!-- Feedback Summary Cards -->
+            <div
+                style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:14px;margin-bottom:20px;">
+                <div
+                    style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:16px;text-align:center;">
+                    <div style="font-size:12px;color:#92400e;font-weight:700;text-transform:uppercase;">Overall Average
+                        Rating</div>
+                    <div style="font-size:32px;font-weight:800;color:#d97706;margin:4px 0;" id="admin-feedback-avg">4.8
+                        / 5.0</div>
+                    <div style="color:#b45309;font-size:13px;" id="admin-feedback-stars">★★★★★</div>
+                </div>
+                <div
+                    style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:16px;text-align:center;">
+                    <div style="font-size:12px;color:#166534;font-weight:700;text-transform:uppercase;">Total Reviews
+                        Logged</div>
+                    <div style="font-size:32px;font-weight:800;color:#15803d;margin:4px 0;" id="admin-feedback-count">2
+                    </div>
+                    <div style="color:#15803d;font-size:13px;" id="admin-feedback-positive-rate">100% Positive Sentiment</div>
+                </div>
+                <div
+                    style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;text-align:center;">
+                    <div style="font-size:12px;color:#475569;font-weight:700;text-transform:uppercase;">Top Rated
+                        Quality</div>
+                    <div style="font-size:20px;font-weight:700;color:#102b55;margin:8px 0;" id="admin-feedback-top-category">No ratings yet</div>
+                    <div style="color:#64748b;font-size:12.5px;" id="admin-feedback-top-category-count">Categories appear as residents submit feedback.</div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Resident Name</th>
+                            <th>Locality &amp; Category</th>
+                            <th>Rating</th>
+                            <th>Experience Category</th>
+                            <th>Resident Review &amp; Remarks</th>
+                            <th>Submitted Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-feedback-body">
+                        <!-- Populated dynamically via renderAdminFeedback() -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="dash-panel" id="admin-panel-support">
+            <div class="panel-header">
+                <div>
+                    <h3>🛟 Resident Support Requests</h3>
+                    <p>Review questions and complaints submitted by residents and update each ticket's status.</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="renderAdminSupportRequests()">
+                    🔄 Refresh Support Requests
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Resident Name</th>
+                            <th>Mobile</th>
+                            <th>Category</th>
+                            <th>Message</th>
+                            <th>Submitted</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-support-requests-body">
+                        <!-- Populated dynamically via renderAdminSupportRequests() -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- ============================================== -->
+    <!-- ADMIN MODALS                                   -->
+    <!-- ============================================== -->
+
+    <!-- Modal 0: View Complaint Details & Uploaded Photo -->
+    <div class="modal-overlay" id="admin-complaint-detail-modal"
+        onclick="closeModalOnOverlay(event, 'admin-complaint-detail-modal')">
+        <div class="modal-box" style="max-width:640px;">
+            <button class="modal-close" onclick="closeAdminComplaintDetailModal()">&times;</button>
+            <div id="admin-complaint-detail-content">
+                <!-- Populated dynamically via openAdminComplaintDetailModal() -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 1: Update Outage Complaint Status -->
+    <div class="modal-overlay" id="admin-complaint-modal" onclick="closeModalOnOverlay(event, 'admin-complaint-modal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeAdminComplaintModal()">&times;</button>
+            <h3 style="color:#102b55;font-size:20px;margin-bottom:4px;">⚙️ Update Outage Complaint Status</h3>
+            <p style="color:#64748b;font-size:13.5px;margin-bottom:16px;">
+                Ticket ID: <strong id="modal-admin-complaint-id" style="color:#102b55;"></strong> &bull; <span
+                    id="admin-complaint-resident"></span>
+            </p>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                    <label class="form-label">Set New Status</label>
+                    <select id="admin-complaint-status-select" class="form-select">
+                        <option value="Submitted">1. Submitted (Pending Review)</option>
+                        <option value="In Progress">2. In Progress (Technician Dispatched / Active Repair)</option>
+                        <option value="Resolved">3. Resolved (Power Restored &amp; Closed)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="form-label">Assigned Field Lineman</label>
+                    <input type="text" id="admin-lineman-name" class="form-input"
+                        placeholder="e.g. Ramesh Kumar (Lineman #14)">
+                </div>
+
+                <div>
+                    <label class="form-label">Lineman Contact Number</label>
+                    <input type="tel" id="admin-lineman-phone" class="form-input" placeholder="+91 98451 22891">
+                </div>
+
+                <div>
+                    <label class="form-label">Estimated Restoration Time (ETA)</label>
+                    <input type="text" id="admin-complaint-eta" class="form-input"
+                        placeholder="e.g. Within 30 minutes / Restored">
+                </div>
+
+                <div>
+                    <label class="form-label">Live Field Update / Remarks</label>
+                    <textarea id="admin-complaint-note" class="form-textarea" rows="3"
+                        placeholder="Provide note visible to the resident..."></textarea>
+                </div>
+
+                <div style="display:flex;gap:10px;margin-top:6px;">
+                    <button class="btn" style="flex:1;" onclick="saveAdminComplaintStatus()">Save Status &amp; Notify
+                        Resident</button>
+                    <button class="btn btn-outline" onclick="closeAdminComplaintModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Update Maintenance Request Status -->
+    <div class="modal-overlay" id="admin-maint-modal" onclick="closeModalOnOverlay(event, 'admin-maint-modal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeAdminMaintenanceModal()">&times;</button>
+            <h3 style="color:#102b55;font-size:20px;margin-bottom:4px;">⚙️ Update Maintenance Request</h3>
+            <p style="color:#64748b;font-size:13.5px;margin-bottom:16px;">
+                Request ID: <strong id="modal-admin-maint-id" style="color:#102b55;"></strong> &bull; <span
+                    id="admin-maint-info"></span>
+            </p>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                    <label class="form-label">Update Status</label>
+                    <select id="admin-maint-status-select" class="form-select">
+                        <option value="Submitted">1. Submitted (Pending Review)</option>
+                        <option value="In Progress">2. In Progress (Crew on site)</option>
+                        <option value="Resolved">3. Resolved (Work Complete)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="form-label">Assigned Maintenance Unit / Lead</label>
+                    <input type="text" id="admin-maint-crew-name" class="form-input"
+                        placeholder="e.g. Munnekollal Maintenance Sub-Wing #3">
+                </div>
+
+                <div>
+                    <label class="form-label">Crew Contact Phone</label>
+                    <input type="tel" id="admin-maint-crew-phone" class="form-input" placeholder="+91 94812 55019">
+                </div>
+
+                <div>
+                    <label class="form-label">Work Order / Inspection Notes</label>
+                    <textarea id="admin-maint-note" class="form-textarea" rows="3"
+                        placeholder="e.g. Replacement cable installed and tested safely..."></textarea>
+                </div>
+
+                <div style="display:flex;gap:10px;margin-top:6px;">
+                    <button class="btn" style="flex:1;" onclick="saveAdminMaintenanceStatus()">Update Request
+                        Status</button>
+                    <button class="btn btn-outline" onclick="closeAdminMaintenanceModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: View Full Photo -->
+    <div class="modal-overlay" id="admin-photo-modal" onclick="closeModalOnOverlay(event, 'admin-photo-modal')">
+        <div class="modal-box" style="max-width:540px;">
+            <button class="modal-close" onclick="closeAdminPhotoModal()">&times;</button>
+            <div id="admin-photo-modal-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Register New Resident -->
+    <div class="modal-overlay" id="admin-resident-modal" onclick="closeModalOnOverlay(event, 'admin-resident-modal')">
+        <div class="modal-box" style="max-width:480px;">
+            <button class="modal-close" onclick="closeAddResidentModal()">&times;</button>
+            <h3 style="color:#102b55;font-size:20px;margin-bottom:4px;">👥 Register Resident</h3>
+            <p style="color:#64748b;font-size:13px;margin-bottom:16px;">Add a resident record to the directory.</p>
+
+            <form id="admin-add-resident-form" onsubmit="handleAdminAddResident(event)">
+                <label class="form-label">Resident Full Name *</label>
+                <input type="text" id="new-res-name" class="form-input" placeholder="e.g. Ramesh Chandra" required>
+
+                <label class="form-label">Mobile Number *</label>
+                <input type="tel" id="new-res-mobile" class="form-input" placeholder="10-digit mobile" required>
+
+                <label class="form-label">Street / Apartment Address *</label>
+                <input type="text" id="new-res-address" class="form-input"
+                    placeholder="e.g. Flat 101, Lakeview Apts, 6th Main" required>
+
+                <label class="form-label">Sanctioned Load (kW)</label>
+                <input type="text" id="new-res-load" class="form-input" value="3.00 kW">
+
+                <div style="display:flex;gap:10px;margin-top:8px;">
+                    <button type="submit" class="btn" style="flex:1;">Enroll Resident</button>
+                    <button type="button" class="btn btn-outline" onclick="closeAddResidentModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Instant Success Feedback Toast -->
+    <div id="toast-notification" class="toast">
+        <span id="toast-icon">⚡</span>
+        <span id="toast-message">Action completed successfully</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>PowerWatch</strong> &bull; Substation Operations Administration</p>
+        <p>Munnekollal Sub-Division &bull; Marathahalli Division E-4 &bull; Bengaluru 560037</p>
+        <p style="margin-top:8px;"><a href="index.html">← Back to Resident Homepage &amp; Grievance Portal</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+# Public reset requests use origin checks and rate limits in the function itself.
+# Configure RESEND_API_KEY, RECOVERY_EMAIL_FROM, PUBLIC_SITE_URL, and
+# POWERWATCH_ALLOWED_ORIGIN as function secrets; verify the sender domain with Resend.
+# POWERWATCH_ALLOWED_ORIGIN is the exact scheme/host origin, without a path.
+# PUBLIC_SITE_URL is the deployed site base (include a trailing slash for subpaths).
+# Allow PUBLIC_SITE_URL/reset-password.html in Supabase Auth URL Configuration.
+[functions.resident-recovery]
+verify_jwt = false

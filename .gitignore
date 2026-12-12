@@ -1,0 +1,21 @@
+# Environment & secret files
+.env
+.env.*
+*.pem
+*.key
+*serviceAccount*.json
+
+# Supabase local CLI state
+supabase/.temp/
+
+# Backups & unrelated local folders
+backup_demo_v1/
+python pratice/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+
+# Unused root-level duplicates
+/data.js
+/firebase-config.js
